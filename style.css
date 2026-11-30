@@ -389,8 +389,19 @@ html { scroll-behavior: smooth; }
 
 /* Home page signup: email box and button on one row */
 .news .reply-form { max-width: 620px; }
-.signup-row { display: flex; gap: 10px; align-items: stretch; }
+.signup-row { display: flex; gap: 10px; align-items: center; }
 .signup-row input[type="email"] { flex: 1 1 auto; min-width: 0; padding: 10px 13px; }
-.signup-row .btn { flex: 0 0 auto; white-space: nowrap; display: flex; align-items: center; justify-content: center; }
+.signup-row .btn { flex: 0 0 auto; white-space: nowrap; padding: 13px 24px; }
 .news .reply-form .reply-note { margin: 10px 0 0; }
 @media (max-width: 520px) { .signup-row { flex-direction: column; } .signup-row .btn { text-align: center; } }
+
+/* Home page: latest posts from the blog */
+.blog-strip.wrap { max-width: 940px; }
+.blog-strip .section-title { margin-top: 40px; }
+.blog-strip .post-list { margin-top: 10px; }
+.blog-strip .post-list h3 { margin: 0 0 4px; font-size: 1.3rem; font-weight: normal; line-height: 1.25; }
+.blog-strip .post-list h3 a { color: var(--ink); text-decoration: none; }
+.blog-strip .post-list h3 a:hover { color: var(--accent); }
+.blog-strip .post-list li { padding: 16px 0; }
+.blog-more { margin: 14px 0 0; }
+@media (max-width: 520px) { .blog-strip .post-list h3 { font-size: 1.1rem; } }
