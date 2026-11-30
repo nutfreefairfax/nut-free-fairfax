@@ -12,16 +12,20 @@
       if (f.elements.botcheck && f.elements.botcheck.checked) return;
       button.disabled = true;
       status.textContent = "Sending.";
-      fetch(f.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(f) })
+      var fd = new FormData(f);
+      // Blank optional fields are not sent. An empty email can make the form service reject the message.
+      ["name", "email"].forEach(function (k) { if (fd.has(k) && String(fd.get(k)).trim() === "") fd.delete(k); });
+      fetch(f.action, { method: "POST", headers: { Accept: "application/json" }, body: fd })
         .then(function (r) { return r.json(); })
         .then(function (d) {
-          if (!d || !d.success) throw new Error("not sent");
+          if (!d || !d.success) { var err = new Error("not sent"); err.detail = d && d.message; throw err; }
           f.reset();
           status.textContent = thanks;
           button.disabled = false;
         })
-        .catch(function () {
-          status.textContent = "That did not go through. Please email nutfreefairfax@gmail.com instead.";
+        .catch(function (err) {
+          var why = err && err.detail ? " (" + String(err.detail).slice(0, 120) + ")" : "";
+          status.textContent = "That did not go through" + why + ". Please email nutfreefairfax@gmail.com instead.";
           button.disabled = false;
         });
     });
