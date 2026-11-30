@@ -6,7 +6,7 @@
   <title>How To Ask About Nut Allergies At A Party Or Snack Table | Nut Free Fairfax</title>
   <meta name="description" content="Simple words to use when someone offers food at a party and you need to know about peanuts or tree nuts, plus the one rule I teach my son.">
   <link rel="canonical" href="https://nutfreefairfax.com/blog/how-to-ask-who-made-the-food-nut-allergy.html">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#a24b30">
   <meta property="og:type" content="article">
@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://nutfreefairfax.com/images/og-share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../style.css?v=202611301633">
 </head>
 <body>
   <nav class="nav" aria-label="Main">
@@ -59,8 +59,24 @@
     <p>Store bought? Look at the package yourself. Homemade? Ask the cook what went in. From a bakery you cannot check right there? Skip it. Something feels off? Skip it. Your gut counts.</p>
     <p>Next Christmas, somebody will hold something out again. My son already has his sentence.</p>
 
-    <!-- REPLY BOX goes here once the Web3Forms key is in. Heading "Okay, your turn." Button "Send it my way". Question for this post (approved): Be honest, what is the one rule your kid will say in their sleep? Tell me. I'm collecting the good ones. -->
-
+    <section class="reply-box" aria-labelledby="reply-h">
+      <h2 id="reply-h">Okay, your turn.</h2>
+      <p class="reply-q">Be honest, what is the one rule your kid will say in their sleep? Tell me. I&rsquo;m collecting the good ones.</p>
+      <form class="reply-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="c5a8700f-5521-4872-86dd-3da279b67edd">
+        <input type="hidden" name="subject" value="Reply to: The Chocolate At Christmas">
+        <input type="hidden" name="from_name" value="Nut Free Fairfax reply box">
+        <input type="hidden" name="post" value="how-to-ask-who-made-the-food-nut-allergy">
+        <input type="checkbox" name="botcheck" class="reply-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label for="reply-name">First name (optional)</label>
+        <input id="reply-name" name="name" type="text" autocomplete="given-name" maxlength="40">
+        <label for="reply-msg">Your reply</label>
+        <textarea id="reply-msg" name="message" rows="4" maxlength="1500" required></textarea>
+        <p class="reply-note">Please do not include your child's name or details. I may share a reply with your first name only.</p>
+        <button class="btn" type="submit">Send it my way</button>
+        <p class="reply-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
     <p>Out for a treat? The places on my list explained how their kitchens work. Start there, then do your own checking.</p>
 
     <p><a class="btn" href="../index.html#list">Browse the list</a></p>
@@ -73,8 +89,9 @@
     <div class="wrap">
       <p class="logo-foot">Nut Free <em>Fairfax</em></p>
       <p>This blog is not medical advice. Always confirm with the business before you eat, and talk to your allergist about what is right for your family.</p>
-      <p><a href="../disclaimer.html">Disclaimer</a> &middot; <a href="../privacy.html">Privacy</a> &middot; <a href="../affiliate-disclosure.html">Affiliate disclosure</a> &middot; <a href="mailto:nutfreefairfax@gmail.com">Contact</a></p>
+      <p><a href="../disclaimer.html">Disclaimer</a> &middot; <a href="../privacy.html">Privacy</a> <!-- RESTORE with first affiliate link: &middot; <a href="../affiliate-disclosure.html">Affiliate disclosure</a> --> &middot; <a href="https://www.instagram.com/nutfreefairfax/" rel="noopener noreferrer">Instagram</a> &middot; <a href="mailto:nutfreefairfax@gmail.com">Contact</a></p>
     </div>
   </footer>
+  <script src="../reply.js?v=202611301633"></script>
 </body>
 </html>
