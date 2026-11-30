@@ -366,3 +366,19 @@ html { scroll-behavior: smooth; }
 
 /* Disclaimer sub headings */
 .disclaimer h4 { margin: 14px 0 2px; font-size: 1rem; color: var(--accent); }
+
+/* Reply box at the end of a blog post */
+.reply-box { background: var(--accent-soft); border-radius: 18px; padding: 26px 26px 28px; margin: 34px 0; }
+.doc.post .reply-box h2 { margin: 0 0 8px; font-size: 1.5rem; }
+.doc.post .reply-box .reply-q { font-size: 1.1rem; margin: 0 0 14px; }
+.reply-form { max-width: 560px; }
+.reply-form label { display: block; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 12px 0 6px; }
+.reply-form input[type="text"], .reply-form textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); }
+.reply-form textarea { resize: vertical; min-height: 110px; }
+.reply-form input:focus, .reply-form textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.doc.post .reply-form .reply-note { font-size: .9rem; color: var(--muted); margin: 10px 0 16px; }
+.reply-form button.btn { cursor: pointer; font-family: inherit; }
+.reply-form button.btn:disabled { opacity: .6; cursor: default; }
+.doc.post .reply-form .reply-status { font-size: .95rem; margin: 12px 0 0; min-height: 1.4em; color: var(--ok); }
+.reply-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+@media (max-width: 520px) { .reply-box { padding: 20px 18px 22px; border-radius: 14px; } }

@@ -11,7 +11,7 @@ let n = 0;
   if (e.isDirectory()) return walk(p);
   if (!/\.html$/.test(e.name)) return;
   const s = fs.readFileSync(p, "utf8");
-  const t = s.replace(/((?:href|src)="[^"]*?(?:style\.css|app\.js|listings\.js))(\?v=\d+)?"/g, '$1?v=' + v + '"');
+  const t = s.replace(/((?:href|src)="[^"]*?(?:style\.css|app\.js|listings\.js|reply\.js))(\?v=\d+)?"/g, '$1?v=' + v + '"');
   if (t !== s) { fs.writeFileSync(p, t); n++; }
 }); })(root);
 console.log("Stamped " + n + " page(s) with v=" + v);
