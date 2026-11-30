@@ -368,17 +368,29 @@ html { scroll-behavior: smooth; }
 .disclaimer h4 { margin: 14px 0 2px; font-size: 1rem; color: var(--accent); }
 
 /* Reply box at the end of a blog post */
-.reply-box { background: var(--accent-soft); border-radius: 14px; padding: 16px 18px 18px; margin: 24px 0; }
-.doc.post .reply-box h2 { margin: 0 0 4px; font-size: 1.2rem; }
-.doc.post .reply-box .reply-q { font-size: 1rem; margin: 0 0 8px; }
-.reply-form { max-width: 480px; }
-.reply-form label { display: block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 8px 0 4px; }
-.reply-form input[type="text"], .reply-form input[type="email"], .reply-form textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: .95rem; padding: 8px 11px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
-.reply-form textarea { resize: vertical; min-height: 72px; }
+.reply-box { background: var(--accent-soft); border-radius: 14px; padding: 14px 16px 14px; margin: 22px 0; }
+.doc.post .reply-box h2 { margin: 0 0 2px; font-size: 1.15rem; }
+.doc.post .reply-box .reply-q { font-size: .98rem; line-height: 1.45; margin: 0 0 6px; }
+.reply-form { max-width: 560px; }
+.reply-form label { display: block; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 6px 0 3px; }
+.reply-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.reply-form input[type="text"], .reply-form input[type="email"], .reply-form textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: .92rem; line-height: 1.3; padding: 7px 10px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink); }
+.reply-form textarea { resize: vertical; min-height: 56px; }
 .reply-form input:focus, .reply-form textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-.doc.post .reply-form .reply-note, .reply-form .reply-note { font-size: .82rem; line-height: 1.4; color: var(--muted); margin: 5px 0 8px; }
-.reply-form button.btn { cursor: pointer; font-family: inherit; padding: 11px 22px; }
+.doc.post .reply-form .reply-note, .reply-form .reply-note { font-size: .78rem; line-height: 1.35; color: var(--muted); margin: 5px 0 8px; }
+.reply-send { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.reply-form button.btn { cursor: pointer; font-family: inherit; font-size: .72rem; padding: 9px 20px; }
 .reply-form button.btn:disabled { opacity: .6; cursor: default; }
-.doc.post .reply-form .reply-status, .reply-form .reply-status { font-size: .9rem; margin: 8px 0 0; min-height: 1.2em; color: var(--ok); }
+.reply-form .reply-status { font-size: .85rem; color: var(--ok); }
+.doc.post .reply-form .reply-status { font-size: .85rem; margin: 6px 0 0; }
+.reply-send .reply-status, .doc.post .reply-form .reply-send .reply-status { margin: 0; }
 .reply-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-@media (max-width: 520px) { .reply-box { padding: 14px 14px 16px; } }
+@media (max-width: 520px) { .reply-box { padding: 12px 12px 12px; } .reply-pair { grid-template-columns: 1fr; gap: 0; } }
+
+/* Home page signup: email box and button on one row */
+.news .reply-form { max-width: 620px; }
+.signup-row { display: flex; gap: 10px; align-items: stretch; }
+.signup-row input[type="email"] { flex: 1 1 auto; min-width: 0; padding: 10px 13px; }
+.signup-row .btn { flex: 0 0 auto; white-space: nowrap; display: flex; align-items: center; justify-content: center; }
+.news .reply-form .reply-note { margin: 10px 0 0; }
+@media (max-width: 520px) { .signup-row { flex-direction: column; } .signup-row .btn { text-align: center; } }

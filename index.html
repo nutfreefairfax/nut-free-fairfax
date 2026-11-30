@@ -20,7 +20,7 @@
   {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://nutfreefairfax.com/#site","url":"https://nutfreefairfax.com/","name":"Nut Free Fairfax","description":"A free, hand verified directory of peanut and tree nut free restaurants and bakeries in Fairfax County, VA."},{"@type":"Person","name":"Jan","url":"https://nutfreefairfax.com/#about"}]}
   </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=202611301647">
+  <link rel="stylesheet" href="style.css?v=202611301649">
 </head>
 <body>
   <a class="skip" href="#list">Skip to the list</a>
@@ -149,9 +149,11 @@
           <input type="hidden" name="post" value="home-page-signup">
           <input type="checkbox" name="botcheck" class="reply-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label for="signup-email">Your email</label>
-          <input id="signup-email" name="email" type="email" autocomplete="email" maxlength="120" required>
+          <div class="signup-row">
+            <input id="signup-email" name="email" type="email" autocomplete="email" maxlength="120" required>
+            <button class="btn" type="submit">Sign me up</button>
+          </div>
           <p class="reply-note">I will only use it to tell you when new places are added, and I do not share it. To be removed, just email me and I will take you off.</p>
-          <button class="btn" type="submit">Sign me up</button>
           <p class="reply-status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -170,8 +172,8 @@
     </div>
   </footer>
 
-  <script src="data/listings.js?v=202611301647"></script>
-  <script src="app.js?v=202611301647"></script>
-  <script src="reply.js?v=202611301647"></script>
+  <script src="data/listings.js?v=202611301649"></script>
+  <script src="app.js?v=202611301649"></script>
+  <script src="reply.js?v=202611301649"></script>
 </body>
 </html>
