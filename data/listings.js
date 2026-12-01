@@ -60,5 +60,25 @@ window.LISTINGS = [
       "Nuts are kept in the storage room, and everything has its own compartment.",
       "There are no peanuts or tree nuts in the kitchen."
     ],
+  },
+  {
+    name: "Rosa Bakes",
+    type: "bakery",
+    level: "accommodates",
+    area: "Chantilly",
+    cuisine: "Vegan bakery",
+    kitchen: "nuts",
+    address: "25387 Pleasant Valley Rd #135, Chantilly, VA 20152",
+    phone: "571-606-2891",
+    website: "https://rosabakes.square.site",
+    lastVerified: "2026-12-01",
+    method: "phone",
+    staffSaid: [
+      "The bakery uses and stores peanuts and all tree nuts in the facility.",
+      "Utensils and equipment are shared and are sanitized between uses.",
+      "Allergy orders are made first, after the area is checked for allergens.",
+      "Staff advise customers with a severe allergy that it may not be the best choice, because cross contact is possible."
+    ],
+    notCovered: "How other businesses in the shared kitchen handle nuts was not discussed."
   }
 ];
