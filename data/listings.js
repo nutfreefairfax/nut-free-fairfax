@@ -80,5 +80,29 @@ window.LISTINGS = [
       "Staff advise customers with a severe allergy that it may not be the best choice, because cross contact is possible."
     ],
     notCovered: "How other businesses in the shared kitchen handle nuts was not discussed."
+  },
+  {
+    name: "Nothing Bundt Cakes (Fair Lakes)",
+    type: "bakery",
+    level: "accommodates",
+    area: "Fairfax",
+    cuisine: "Bundt cake bakery",
+    kitchen: "nuts",
+    address: "12233B Fair Lakes Promenade Dr, Fairfax, VA 22033",
+    phone: "571-234-5334",
+    website: "https://www.nothingbundtcakes.com/find-a-bakery/va/fairfax/bakery-305.html",
+    lastVerified: "2026-12-01",
+    method: "phone",
+    staffSaid: [
+      "The bakery does not currently use or store peanuts, but peanut flavored cakes are sometimes offered for a short time.",
+      "Peanut flavored cakes are labeled and staff try to package them separately.",
+      "The kitchen is not completely nut free.",
+      "No ingredients contain nuts, but some are labeled as processed in a facility that may have nuts.",
+      "People eat lunch inside the facility, so nuts may be present.",
+      "Cakes are baked one batch at a time, and equipment and pans are cleaned and sanitized between batches.",
+      "Items with nuts are baked last in the day, after gluten free items.",
+      "Bundtini boxes are not packed fully separately, but a flavor map and small tabs mark gluten free and peanut items."
+    ],
+    notCovered: "Which tree nut flavors are offered was not discussed."
   }
 ];
