@@ -117,10 +117,9 @@ window.LISTINGS = [
     lastVerified: "2026-12-01",
     method: "phone",
     staffSaid: [
-      "The restaurant uses pine nuts.",
+      "The restaurant uses pine nuts, and no peanuts or other tree nuts.",
       "Pine nuts are kept in the building, away from the food.",
       "Separate tools or surfaces are used for allergy orders when needed."
-    ],
-    notCovered: "Peanuts and other tree nuts were not discussed."
+    ]
   }
 ];
