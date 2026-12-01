@@ -104,5 +104,23 @@ window.LISTINGS = [
       "Bundtini boxes are not packed fully separately, but a flavor map and small tabs mark gluten free and peanut items."
     ],
     notCovered: "Which tree nut flavors are offered was not discussed."
+  },
+  {
+    name: "Ciao Osteria",
+    type: "restaurant",
+    level: "accommodates",
+    area: "Centreville",
+    cuisine: "Italian",
+    kitchen: "nuts",
+    address: "14115 St Germain Dr, Centreville, VA 20121",
+    phone: "703-543-8955",
+    lastVerified: "2026-12-01",
+    method: "phone",
+    staffSaid: [
+      "The restaurant uses pine nuts.",
+      "Pine nuts are kept in the building, away from the food.",
+      "Separate tools or surfaces are used for allergy orders when needed."
+    ],
+    notCovered: "Peanuts and other tree nuts were not discussed."
   }
 ];
