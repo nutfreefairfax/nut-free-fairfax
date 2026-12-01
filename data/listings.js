@@ -97,7 +97,7 @@ window.LISTINGS = [
       "The bakery does not currently use or store peanuts, but peanut flavored cakes are sometimes offered for a short time.",
       "Peanut flavored cakes are labeled and staff try to package them separately.",
       "The kitchen is not completely nut free.",
-      "No ingredients contain nuts, but some are labeled as processed in a facility that may have nuts.",
+      "Some ingredients are labeled as processed in a facility that may have nuts.",
       "People eat lunch inside the facility, so nuts may be present.",
       "Cakes are baked one batch at a time, and equipment and pans are cleaned and sanitized between batches.",
       "Items with nuts are baked last in the day, after gluten free items.",
