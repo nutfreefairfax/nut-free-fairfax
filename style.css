@@ -425,3 +425,10 @@ html { scroll-behavior: smooth; }
 .faq-a p, .faq-a ul { margin-top: 0; }
 .qa .qa-more { margin: 18px 0 0; }
 .doc.faq .lead { color: var(--muted); }
+.doc.faq .lead { max-width: none; font-size: 1.2rem; }
+.doc.faq .faq-a p, .doc.faq .faq-a li { font-size: 1.1rem; line-height: 1.7; max-width: none; }
+.doc.faq .faq-a p { margin: 0 0 14px; }
+.doc.faq .faq-a li { margin: 6px 0; }
+.doc.faq .qa-note { max-width: none; }
+@media (max-width: 520px) { .doc.faq .faq-a p, .doc.faq .faq-a li { font-size: 1.05rem; } }
+.doc.faq .faq-item summary { font-size: 1.3rem; } @media (max-width: 520px) { .doc.faq .faq-item summary { font-size: 1.1rem; } }
