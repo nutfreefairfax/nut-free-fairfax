@@ -432,3 +432,10 @@ html { scroll-behavior: smooth; }
 .doc.faq .qa-note { max-width: none; }
 @media (max-width: 520px) { .doc.faq .faq-a p, .doc.faq .faq-a li { font-size: 1.05rem; } }
 .doc.faq .faq-item summary { font-size: 1.3rem; } @media (max-width: 520px) { .doc.faq .faq-item summary { font-size: 1.1rem; } }
+/* FAQ page: each question is its own card, open question gets a tinted bar so it stands apart from the answer */
+.doc.faq .faq-item, .doc.faq .faq-item:last-of-type { border: 1px solid var(--line); border-radius: 14px; margin: 0 0 12px; background: #fff; overflow: hidden; }
+.doc.faq .faq-item summary { padding: 16px 48px 16px 18px; font-weight: 700; }
+.doc.faq .faq-item summary::after { right: 18px; top: 14px; }
+.doc.faq .faq-item[open] summary { background: var(--accent-soft); }
+.doc.faq .faq-a { padding: 16px 18px 6px; }
+.doc.faq .qa-note { margin-top: 22px; }
