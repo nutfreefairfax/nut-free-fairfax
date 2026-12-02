@@ -446,3 +446,10 @@ html { scroll-behavior: smooth; }
 .how-row input[type="text"] { padding: 10px 13px; }
 .how-row select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .how-typed[hidden] { display: none; }
+
+/* Policy and info pages: same wide column and text size as the blog */
+.doc.wide { max-width: 940px; }
+.doc.wide p, .doc.wide li { font-size: 1.1rem; line-height: 1.7; max-width: none; }
+.doc.wide p { margin: 0 0 16px; }
+.doc.wide li { margin: 6px 0; }
+@media (max-width: 520px) { .doc.wide p, .doc.wide li { font-size: 1.05rem; } }
