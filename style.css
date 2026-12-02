@@ -439,3 +439,10 @@ html { scroll-behavior: smooth; }
 .doc.faq .faq-item[open] summary { background: var(--accent-soft); }
 .doc.faq .faq-a { padding: 16px 18px 6px; }
 .doc.faq .qa-note { margin-top: 22px; }
+
+/* Signup: optional "how did you find us" */
+.how-row { margin: 10px 0 0; }
+.how-row select { width: 100%; box-sizing: border-box; font: inherit; font-size: .95rem; padding: 10px 13px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink); }
+.how-row input[type="text"] { padding: 10px 13px; }
+.how-row select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.how-typed[hidden] { display: none; }

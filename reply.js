@@ -7,6 +7,12 @@
     var status = f.querySelector(".reply-status");
     var button = f.querySelector("button");
     var thanks = f.getAttribute("data-thanks") || "Got it. Thank you. I read every reply.";
+    var how = f.elements.how_did_you_find_us, wrap = f.querySelector(".how-typed");
+    if (how && wrap) {
+      var sync = function () { wrap.hidden = how.value.indexOf("AI tool") === -1; };
+      how.addEventListener("change", sync);
+      f.addEventListener("reset", function () { setTimeout(sync, 0); });
+    }
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       if (f.elements.botcheck && f.elements.botcheck.checked) return;
@@ -14,7 +20,7 @@
       status.textContent = "Sending.";
       var fd = new FormData(f);
       // Blank optional fields are not sent. An empty email can make the form service reject the message.
-      ["name", "email"].forEach(function (k) { if (fd.has(k) && String(fd.get(k)).trim() === "") fd.delete(k); });
+      ["name", "email", "how_did_you_find_us", "what_they_typed"].forEach(function (k) { if (fd.has(k) && String(fd.get(k)).trim() === "") fd.delete(k); });
       fetch(f.action, { method: "POST", headers: { Accept: "application/json" }, body: fd })
         .then(function (r) { return r.json(); })
         .then(function (d) {

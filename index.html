@@ -20,7 +20,7 @@
   {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://nutfreefairfax.com/#site","url":"https://nutfreefairfax.com/","name":"Nut Free Fairfax","description":"A free, hand verified directory of peanut and tree nut free restaurants and bakeries in Fairfax County, VA."},{"@type":"Person","name":"Jan","url":"https://nutfreefairfax.com/#about"}]}
   </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=202612021723">
+  <link rel="stylesheet" href="style.css?v=202612021831">
 </head>
 <body>
   <a class="skip" href="#list">Skip to the list</a>
@@ -191,6 +191,21 @@
             <input id="signup-email" name="email" type="email" autocomplete="email" maxlength="120" required>
             <button class="btn" type="submit">Count me in</button>
           </div>
+          <div class="how-row">
+            <label for="signup-how">How did you find us? (optional)</label>
+            <select id="signup-how" name="how_did_you_find_us">
+              <option value="">Choose one</option>
+              <option>Google</option>
+              <option>An AI tool (ChatGPT, Claude, Gemini, Perplexity)</option>
+              <option>Instagram</option>
+              <option>A friend or a local group</option>
+              <option>Other</option>
+            </select>
+            <div id="signup-typed-wrap" class="how-typed" hidden>
+              <label for="signup-typed">What did you type? (optional)</label>
+              <input id="signup-typed" name="what_they_typed" type="text" maxlength="200" autocomplete="off">
+            </div>
+          </div>
           <p class="reply-note">Only for those notes, never shared. Changed your mind? Email me and I'll take you off.</p>
           <p class="reply-status" role="status" aria-live="polite"></p>
         </form>
@@ -210,10 +225,10 @@
     </div>
   </footer>
 
-  <script src="data/listings.js?v=202612021723"></script>
-  <script src="render.js?v=202612021723"></script>
-  <script src="app.js?v=202612021723"></script>
-  <script src="reply.js?v=202612021723"></script>
-  <script src="blog-strip.js?v=202612021723"></script>
+  <script src="data/listings.js?v=202612021831"></script>
+  <script src="render.js?v=202612021831"></script>
+  <script src="app.js?v=202612021831"></script>
+  <script src="reply.js?v=202612021831"></script>
+  <script src="blog-strip.js?v=202612021831"></script>
 </body>
 </html>
