@@ -65,6 +65,10 @@ files.forEach(function (f) {
   });
 });
 
+// The saved HTML and llms.txt must match the listings
+const bc = require("child_process").spawnSync(process.execPath, [path.join(__dirname, "build.js"), "--check"], { encoding: "utf8" });
+if (bc.status !== 0) err("build", (bc.stdout + bc.stderr).trim().replace(/\n/g, " "));
+
 console.log(L.length + " listings checked.");
 warns.forEach(w => console.log("WARN  " + w));
 errors.forEach(e => console.log("ERROR " + e));

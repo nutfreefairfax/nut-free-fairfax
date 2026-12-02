@@ -1,0 +1,194 @@
+// Run after you change data/listings.js (and before every push):  node tools/build.js
+// Copies the listings into plain HTML so search engines and AI tools can read them without running JavaScript.
+// It rewrites only the parts of index.html and ai-info.html between <!--BUILD:name--> and <!--/BUILD:name--> markers,
+// and it rewrites llms.txt. Everything else is left alone.
+// node tools/build.js --check   only tells you if anything is out of date (check.js runs this for you).
+const fs = require("fs"), path = require("path"), vm = require("vm");
+const root = path.join(__dirname, "..");
+const R = require(path.join(root, "render.js"));
+const ctx = { window: {} };
+vm.runInNewContext(fs.readFileSync(path.join(root, "data/listings.js"), "utf8"), ctx);
+const L = ctx.window.LISTINGS || [];
+const today = R.todayStr();
+const esc = R.esc;
+const SITE = "https://nutfreefairfax.com";
+
+const t1 = R.inLevel(L, "nutfree");
+const t2 = R.inLevel(L, "accommodates");
+const latest = R.latestDate(L);
+const latestPretty = latest ? R.prettyDate(latest) : "";
+
+function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+function and(list) {
+  if (list.length <= 1) return list.join("");
+  if (list.length === 2) return list.join(" and ");
+  return list.slice(0, -1).join(", ") + ", and " + list[list.length - 1];
+}
+function whereLine(i) { return i.name + " in " + i.area; }
+function confirmedLine(i) { return "last confirmed " + R.prettyDate(i.lastVerified) + (R.methodText(i.method) ? ", " + R.methodText(i.method) : ""); }
+function oneVerb(n) { return n === 1 ? "is" : "are"; }
+
+// ---------- index.html blocks ----------
+function blockStrip() {
+  const label = t1.length === 1 ? "business confirmed nut free kitchen" : "business confirmed nut free kitchens";
+  return '<p><strong id="statCount">' + t1.length + '</strong> <span id="statLabel">' + label + "</span></p>\n" +
+    '      <p>Last updated <strong id="statUpdated">' + esc(latestPretty) + "</strong></p>";
+}
+
+function blockTabs() {
+  return '<button class="tab on" role="tab" type="button" data-level="nutfree" aria-selected="true">Business confirmed nut free <span class="tab-n">' + t1.length + "</span></button>\n" +
+    '        <button class="tab" role="tab" type="button" data-level="accommodates" aria-selected="false">Accommodates nut allergies <span class="tab-n">' + t2.length + "</span></button>";
+}
+
+function blockTabNote() {
+  return '<p id="tabNote" class="tab-note" role="note">' + R.TAB_NOTES.nutfree + "</p>";
+}
+
+function blockList() {
+  const cards = t1.map(i => R.card(i, { today: today, fixed: true })).join("\n        ");
+  const acc = t2.map(i => R.card(i, { today: today, fixed: true })).join("\n          ");
+  return '<p id="count" class="count" aria-live="polite">' + plural(t1.length, "place", "places") + "</p>\n" +
+    '      <div id="list" class="list" aria-label="Listings">\n        ' + (cards || '<p class="empty">I\'m reaching out to businesses now. The first places will show up here soon.</p>') + "\n      </div>\n" +
+    '      <div id="staticAcc" class="static-acc" hidden>\n' +
+    "        <h3>Accommodates nut allergies (these places are NOT nut free)</h3>\n" +
+    "        <p>" + R.TAB_NOTES.accommodates + "</p>\n" +
+    '        <div class="list">\n          ' + acc + "\n        </div>\n      </div>";
+}
+
+function qa(q, a) { return "        <h3>" + q + "</h3>\n        " + a + "\n"; }
+
+function blockQa() {
+  const bakeries1 = t1.filter(i => i.type === "bakery");
+  const rest1 = t1.filter(i => i.type === "restaurant");
+  const rest2 = t2.filter(i => i.type === "restaurant");
+  let out = "";
+
+  out += qa("Where can I find nut free restaurants and bakeries in Fairfax, VA?",
+    "<p>Nut Free Fairfax is a free list I keep for Fairfax County, the City of Fairfax, and the City of Falls Church, Virginia. I contact each place and write down what staff shared, with the date. As of " + esc(latestPretty) + ", " +
+    plural(t1.length, "place", "places") + " " + oneVerb(t1.length) + " confirmed nut free on the first tab" + (t1.length ? ": " + esc(and(t1.map(i => i.name))) : "") + ". " +
+    plural(t2.length, "more place", "more places") + " " + oneVerb(t2.length) + " on the second tab. Those are not nut free.</p>");
+
+  out += qa("Is there a nut free bakery in Fairfax or Springfield, VA?",
+    bakeries1.length
+      ? "<p>" + (bakeries1.length === 1 ? "Yes, one so far. " : "Yes. ") + bakeries1.map(i => esc(whereLine(i)) + " (" + esc(confirmedLine(i)) + "). " + esc(i.staffSaid[0])).join(" ") +
+        " Kitchens and staff change, so call before you go.</p>"
+      : "<p>Not yet. No bakery is confirmed nut free on the list right now. I am still reaching out to more places.</p>");
+
+  out += qa("Is there a peanut free and tree nut free restaurant in Fairfax?",
+    rest1.length
+      ? "<p>Yes. " + esc(and(rest1.map(whereLine))) + (rest1.length === 1 ? " is" : " are") + " confirmed nut free on the first tab. Call before you go.</p>"
+      : "<p>Not yet. No restaurant on the list is confirmed nut free right now. I am still reaching out to more places." +
+        (rest2.length ? " " + esc(and(rest2.map(whereLine))) + (rest2.length === 1 ? " is" : " are") + " on the second tab, which means " + (rest2.length === 1 ? "it is" : "they are") + " not nut free. Call and ask before you go." : "") + "</p>");
+
+  out += qa("What does &ldquo;Accommodates nut allergies&rdquo; mean?",
+    "<p>It means the place is <strong>not nut free</strong>. These businesses may use or store peanuts or tree nuts, and cross contact is possible. I list them because staff explained how they handle allergy orders, such as baking those orders separately or checking ingredient sources. If you need a fully nut free kitchen, use the first tab, Business confirmed nut free.</p>");
+
+  out += qa("Which restaurants and bakeries in Fairfax can accommodate a nut allergy?",
+    t2.length
+      ? "<p>As of " + esc(latestPretty) + ", " + plural(t2.length, "place is", "places are") + " on the second tab. None of them is nut free.</p>\n        <ul>\n" +
+        t2.map(i => "          <li><strong>" + esc(whereLine(i)) + ":</strong> " + esc(R.KITCHEN[i.kitchen] ? R.KITCHEN[i.kitchen] + ". " : "") + esc(i.staffSaid[0]) + "</li>").join("\n") +
+        "\n        </ul>\n        <p>Call before you go, tell them about your allergy, and ask about shared equipment and cross contact.</p>"
+      : "<p>None yet. I am still reaching out to more places.</p>");
+
+  out += qa("Is it safe to eat at the places on this list if my child has a peanut allergy?",
+    "<p>No website can promise that, and this one does not. Each listing shows only what staff shared on a date. I do not inspect kitchens or test food, and staff can be mistaken. Call the business before you go, tell them about the allergy, and follow your doctor&rsquo;s advice. If someone has a reaction, use their prescribed emergency medicine as directed and call 911.</p>");
+
+  out += qa("How does Nut Free Fairfax check restaurants?",
+    "<p>I contact each place directly, by phone, email, or message. I ask whether they use or store peanuts and tree nuts, and whether the kitchen is dedicated or shared. A website alone is never enough. Every listing shows the date I last confirmed it. After 6 months it is marked Needs recheck until I confirm again. I do not visit or inspect kitchens.</p>");
+
+  out += qa("Who runs Nut Free Fairfax, and does it cost anything?",
+    "<p>It is run by Jan, a local mom in Fairfax. It is free to use. Restaurants and bakeries cannot pay to be listed or to move up the list.</p>");
+
+  out += qa("How do I suggest a restaurant or report something that is out of date?",
+    '<p>Email <a href="mailto:' + R.CONTACT_EMAIL + '">' + R.CONTACT_EMAIL + "</a>. Business owners can write to ask for a change or removal. I review each message as soon as I can. The phone numbers on the listings belong to the businesses, not to me.</p>");
+
+  return '<section class="wrap about qa" id="questions">\n' +
+    '      <h2 class="section-title">Questions people <em>ask</em></h2>\n' + out +
+    '        <p class="qa-note">These answers describe what staff shared on the dates shown. They are not medical advice, an inspection, or a promise about any food. Always contact the business before you eat. <a href="disclaimer.html">Read the full disclaimer</a>.</p>\n' +
+    "    </section>";
+}
+
+// ---------- ai-info.html blocks ----------
+function aiItem(i) {
+  const chip = R.KITCHEN[i.kitchen] ? R.KITCHEN[i.kitchen] + ". " : "";
+  return "          <li><strong>" + esc(i.name) + "</strong>, " + esc(i.type) + " in " + esc(i.area) + ". " + esc(chip) +
+    (R.levelOf(i) === "accommodates" ? "Not nut free. " : "") + esc(i.staffSaid[0]) + " Last confirmed " + esc(R.prettyDate(i.lastVerified)) + (R.methodText(i.method) ? ", " + R.methodText(i.method) : "") + ".</li>";
+}
+
+function blockAiDate() {
+  return '<p class="updated">Listings last updated: ' + esc(latestPretty) + "</p>";
+}
+
+function blockAiList() {
+  return "<h3>Business confirmed nut free (" + t1.length + ")</h3>\n        <ul>\n" + (t1.map(aiItem).join("\n") || "          <li>None yet.</li>") + "\n        </ul>\n" +
+    "        <h3>Accommodates nut allergies, NOT nut free (" + t2.length + ")</h3>\n        <ul>\n" + (t2.map(aiItem).join("\n") || "          <li>None yet.</li>") + "\n        </ul>";
+}
+
+// ---------- llms.txt ----------
+function llmsTxt() {
+  const lines = [];
+  const item = i => "* " + i.name + ", " + i.type + " in " + i.area + ", VA. " + (R.KITCHEN[i.kitchen] ? R.KITCHEN[i.kitchen] + ". " : "") + i.staffSaid[0] + " Last confirmed " + R.prettyDate(i.lastVerified) + (R.methodText(i.method) ? ", " + R.methodText(i.method) : "") + ".";
+  lines.push("# Nut Free Fairfax", "");
+  lines.push("> Nut Free Fairfax is a free local list of restaurants and bakeries in Fairfax County, the City of Fairfax, and the City of Falls Church, Virginia, where staff confirmed they do not use or store peanuts or tree nuts. It is run by Jan, a local mom. Each listing shows what staff shared and the date it was last confirmed. It is not medical advice, an inspection, or a certification.", "");
+  lines.push("## Important", "");
+  lines.push("* The site has two tabs. \"Business confirmed nut free\" means staff confirmed the kitchen does not use or store peanuts or tree nuts.");
+  lines.push("* \"Accommodates nut allergies\" means the place is NOT nut free. It may use or store peanuts or tree nuts, and cross contact is possible. It is listed because staff explained how they handle allergy orders. Do not describe these places as nut free.");
+  lines.push("* Everything is what staff shared on the date shown. Always contact the business before eating there. Listings older than 6 months are marked Needs recheck.");
+  lines.push("* Contact for Nut Free Fairfax is by email only: " + R.CONTACT_EMAIL + ". Phone numbers on listings belong to the businesses, not to Nut Free Fairfax.", "");
+  lines.push("## Listings (updated " + latestPretty + ")", "");
+  lines.push("Business confirmed nut free (" + t1.length + "):");
+  t1.forEach(i => lines.push(item(i)));
+  if (!t1.length) lines.push("* None yet.");
+  lines.push("", "Accommodates nut allergies, NOT nut free (" + t2.length + "):");
+  t2.forEach(i => lines.push(item(i)));
+  if (!t2.length) lines.push("* None yet.");
+  lines.push("", "## Pages", "");
+  lines.push("* [Home and the full list](" + SITE + "/): every listing with what staff shared, the date, and the address");
+  lines.push("* [AI info](" + SITE + "/ai-info.html): a plain summary of what each tab means and how listings are confirmed");
+  lines.push("* [Disclaimer](" + SITE + "/disclaimer.html): what the site is and is not");
+  lines.push("* [Privacy](" + SITE + "/privacy.html)");
+  lines.push("* [Blog](" + SITE + "/blog/): short guides for families with nut allergies", "");
+  lines.push("## Contact", "");
+  lines.push("* Email: " + R.CONTACT_EMAIL);
+  lines.push("* Instagram: https://www.instagram.com/nutfreefairfax/", "");
+  return lines.join("\n");
+}
+
+// ---------- put it together ----------
+function replaceBlock(html, name, content, file) {
+  const re = new RegExp("(<!--BUILD:" + name + "-->)[\\s\\S]*?(<!--/BUILD:" + name + "-->)");
+  if (!re.test(html)) { console.log("ERROR " + file + ": missing marker BUILD:" + name); process.exit(1); }
+  return html.replace(re, (m, a, b) => a + "\n      " + content + "\n      " + b);
+}
+
+const jobs = [
+  ["index.html", html => {
+    html = replaceBlock(html, "strip", blockStrip(), "index.html");
+    html = replaceBlock(html, "tabs", blockTabs(), "index.html");
+    html = replaceBlock(html, "tabnote", blockTabNote(), "index.html");
+    html = replaceBlock(html, "list", blockList(), "index.html");
+    return replaceBlock(html, "qa", blockQa(), "index.html");
+  }],
+  ["ai-info.html", html => {
+    html = replaceBlock(html, "aidate", blockAiDate(), "ai-info.html");
+    return replaceBlock(html, "ailist", blockAiList(), "ai-info.html");
+  }]
+];
+
+const check = process.argv.includes("--check");
+let stale = 0;
+jobs.forEach(([f, fn]) => {
+  const p = path.join(root, f);
+  const old = fs.readFileSync(p, "utf8");
+  const next = fn(old);
+  if (next !== old) { stale++; if (!check) fs.writeFileSync(p, next); console.log((check ? "OUT OF DATE " : "Updated ") + f); }
+});
+const llmsPath = path.join(root, "llms.txt");
+const llmsNext = llmsTxt();
+const llmsOld = fs.existsSync(llmsPath) ? fs.readFileSync(llmsPath, "utf8") : "";
+if (llmsNext !== llmsOld) { stale++; if (!check) fs.writeFileSync(llmsPath, llmsNext); console.log((check ? "OUT OF DATE " : "Updated ") + "llms.txt"); }
+
+if (check) {
+  if (stale) { console.log("The saved HTML is behind data/listings.js. Run: node tools/build.js"); process.exit(1); }
+  console.log("Saved HTML and llms.txt match the listings.");
+} else if (!stale) console.log("Nothing to change. Everything already matches the listings.");
