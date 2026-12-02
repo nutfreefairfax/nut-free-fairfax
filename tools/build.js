@@ -55,57 +55,75 @@ function blockList() {
     '        <div class="list">\n          ' + acc + "\n        </div>\n      </div>";
 }
 
-function qa(q, a) { return "        <h3>" + q + "</h3>\n        " + a + "\n"; }
+function qa(q, a) { return { q: q, a: a }; }
 
-function blockQa() {
+function item(x, open) {
+  return '<details class="faq-item"' + (open ? " open" : "") + "><summary>" + x.q + '</summary><div class="faq-a">' + x.a + "</div></details>\n";
+}
+
+const NOTE = '<p class="qa-note">These answers describe what staff shared on the dates shown. They are not medical advice, an inspection, or a promise about any food. Always contact the business before you eat. <a href="disclaimer.html">Read the full disclaimer</a>.</p>';
+
+function qaItems() {
   const bakeries1 = t1.filter(i => i.type === "bakery");
   const rest1 = t1.filter(i => i.type === "restaurant");
   const rest2 = t2.filter(i => i.type === "restaurant");
-  let out = "";
+  const out = [];
 
-  out += qa("Where can I find nut free restaurants and bakeries in Fairfax, VA?",
+  out.push(qa("Where can I find nut free restaurants and bakeries in Fairfax, VA?",
     "<p>Nut Free Fairfax is a free list I keep for Fairfax County, the City of Fairfax, and the City of Falls Church, Virginia. I contact each place and write down what staff shared, with the date. As of " + esc(latestPretty) + ", " +
     plural(t1.length, "place", "places") + " " + oneVerb(t1.length) + " confirmed nut free on the first tab" + (t1.length ? ": " + esc(and(t1.map(i => i.name))) : "") + ". " +
-    plural(t2.length, "more place", "more places") + " " + oneVerb(t2.length) + " on the second tab. Those are not nut free.</p>");
+    plural(t2.length, "more place", "more places") + " " + oneVerb(t2.length) + " on the second tab. Those are not nut free.</p>"));
 
-  out += qa("Is there a nut free bakery in Fairfax or Springfield, VA?",
+  out.push(qa("Is there a nut free bakery in Fairfax or Springfield, VA?",
     bakeries1.length
       ? "<p>" + (bakeries1.length === 1 ? "Yes, one so far. " : "Yes. ") + bakeries1.map(i => esc(whereLine(i)) + " (" + esc(confirmedLine(i)) + "). " + esc(i.staffSaid[0])).join(" ") +
         " Kitchens and staff change, so call before you go.</p>"
-      : "<p>Not yet. No bakery is confirmed nut free on the list right now. I am still reaching out to more places.</p>");
+      : "<p>Not yet. No bakery is confirmed nut free on the list right now. I am still reaching out to more places.</p>"));
 
-  out += qa("Is there a peanut free and tree nut free restaurant in Fairfax?",
+  out.push(qa("Is there a peanut free and tree nut free restaurant in Fairfax?",
     rest1.length
       ? "<p>Yes. " + esc(and(rest1.map(whereLine))) + (rest1.length === 1 ? " is" : " are") + " confirmed nut free on the first tab. Call before you go.</p>"
       : "<p>Not yet. No restaurant on the list is confirmed nut free right now. I am still reaching out to more places." +
-        (rest2.length ? " " + esc(and(rest2.map(whereLine))) + (rest2.length === 1 ? " is" : " are") + " on the second tab, which means " + (rest2.length === 1 ? "it is" : "they are") + " not nut free. Call and ask before you go." : "") + "</p>");
+        (rest2.length ? " " + esc(and(rest2.map(whereLine))) + (rest2.length === 1 ? " is" : " are") + " on the second tab, which means " + (rest2.length === 1 ? "it is" : "they are") + " not nut free. Call and ask before you go." : "") + "</p>"));
 
-  out += qa("What does &ldquo;Accommodates nut allergies&rdquo; mean?",
-    "<p>It means the place is <strong>not nut free</strong>. These businesses may use or store peanuts or tree nuts, and cross contact is possible. I list them because staff explained how they handle allergy orders, such as baking those orders separately or checking ingredient sources. If you need a fully nut free kitchen, use the first tab, Business confirmed nut free.</p>");
+  out.push(qa("What does &ldquo;Accommodates nut allergies&rdquo; mean?",
+    "<p>It means the place is <strong>not nut free</strong>. These businesses may use or store peanuts or tree nuts, and cross contact is possible. I list them because staff explained how they handle allergy orders, such as baking those orders separately or checking ingredient sources. If you need a fully nut free kitchen, use the first tab, Business confirmed nut free.</p>"));
 
-  out += qa("Which restaurants and bakeries in Fairfax can accommodate a nut allergy?",
+  out.push(qa("Which restaurants and bakeries in Fairfax can accommodate a nut allergy?",
     t2.length
       ? "<p>As of " + esc(latestPretty) + ", " + plural(t2.length, "place is", "places are") + " on the second tab. None of them is nut free.</p>\n        <ul>\n" +
         t2.map(i => "          <li><strong>" + esc(whereLine(i)) + ":</strong> " + esc(R.KITCHEN[i.kitchen] ? R.KITCHEN[i.kitchen] + ". " : "") + esc(i.staffSaid[0]) + "</li>").join("\n") +
         "\n        </ul>\n        <p>Call before you go, tell them about your allergy, and ask about shared equipment and cross contact.</p>"
-      : "<p>None yet. I am still reaching out to more places.</p>");
+      : "<p>None yet. I am still reaching out to more places.</p>"));
 
-  out += qa("Is it safe to eat at the places on this list if my child has a peanut allergy?",
-    "<p>No website can promise that, and this one does not. Each listing shows only what staff shared on a date. I do not inspect kitchens or test food, and staff can be mistaken. Call the business before you go, tell them about the allergy, and follow your doctor&rsquo;s advice. If someone has a reaction, use their prescribed emergency medicine as directed and call 911.</p>");
+  out.push(qa("Is it safe to eat at the places on this list if my child has a peanut allergy?",
+    "<p>No website can promise that, and this one does not. Each listing shows only what staff shared on a date. I do not inspect kitchens or test food, and staff can be mistaken. Call the business before you go, tell them about the allergy, and follow your doctor&rsquo;s advice. If someone has a reaction, use their prescribed emergency medicine as directed and call 911.</p>"));
 
-  out += qa("How does Nut Free Fairfax check restaurants?",
-    "<p>I contact each place directly, by phone, email, or message. I ask whether they use or store peanuts and tree nuts, and whether the kitchen is dedicated or shared. A website alone is never enough. Every listing shows the date I last confirmed it. After 6 months it is marked Needs recheck until I confirm again. I do not visit or inspect kitchens.</p>");
+  out.push(qa("How does Nut Free Fairfax check restaurants?",
+    "<p>I contact each place directly, by phone, email, or message. I ask whether they use or store peanuts and tree nuts, and whether the kitchen is dedicated or shared. A website alone is never enough. Every listing shows the date I last confirmed it. After 6 months it is marked Needs recheck until I confirm again. I do not visit or inspect kitchens.</p>"));
 
-  out += qa("Who runs Nut Free Fairfax, and does it cost anything?",
-    "<p>It is run by Jan, a local mom in Fairfax. It is free to use. Restaurants and bakeries cannot pay to be listed or to move up the list.</p>");
+  out.push(qa("Who runs Nut Free Fairfax, and does it cost anything?",
+    "<p>It is run by Jan, a local mom in Fairfax. It is free to use. Restaurants and bakeries cannot pay to be listed or to move up the list.</p>"));
 
-  out += qa("How do I suggest a restaurant or report something that is out of date?",
-    '<p>Email <a href="mailto:' + R.CONTACT_EMAIL + '">' + R.CONTACT_EMAIL + "</a>. Business owners can write to ask for a change or removal. I review each message as soon as I can. The phone numbers on the listings belong to the businesses, not to me.</p>");
+  out.push(qa("How do I suggest a restaurant or report something that is out of date?",
+    '<p>Email <a href="mailto:' + R.CONTACT_EMAIL + '">' + R.CONTACT_EMAIL + "</a>. Business owners can write to ask for a change or removal. I review each message as soon as I can. The phone numbers on the listings belong to the businesses, not to me.</p>"));
 
+  const order = [5, 3, 6, 0, 1, 2, 4, 7, 8];
+  return order.map(k => out[k]);
+}
+
+function blockQa() {
+  const items = qaItems().slice(0, 3);
   return '<section class="wrap about qa" id="questions">\n' +
-    '      <h2 class="section-title">Questions people <em>ask</em></h2>\n' + out +
-    '        <p class="qa-note">These answers describe what staff shared on the dates shown. They are not medical advice, an inspection, or a promise about any food. Always contact the business before you eat. <a href="disclaimer.html">Read the full disclaimer</a>.</p>\n' +
+    '      <h2 class="section-title">Questions people <em>ask</em></h2>\n' +
+    items.map(x => "      " + item(x, false)).join("") +
+    '      <p class="qa-more"><a href="faq.html">See all questions</a></p>\n' +
+    "      " + NOTE + "\n" +
     "    </section>";
+}
+
+function blockFaq() {
+  return qaItems().map((x, k) => "      " + item(x, k < 2)).join("") + "      " + NOTE;
 }
 
 // ---------- ai-info.html blocks ----------
@@ -144,6 +162,7 @@ function llmsTxt() {
   if (!t2.length) lines.push("* None yet.");
   lines.push("", "## Pages", "");
   lines.push("* [Home and the full list](" + SITE + "/): every listing with what staff shared, the date, and the address");
+  lines.push("* [Questions and answers](" + SITE + "/faq.html): common questions about nut free and nut allergy friendly places in Fairfax, VA");
   lines.push("* [AI info](" + SITE + "/ai-info.html): a plain summary of what each tab means and how listings are confirmed");
   lines.push("* [Disclaimer](" + SITE + "/disclaimer.html): what the site is and is not");
   lines.push("* [Privacy](" + SITE + "/privacy.html)");
@@ -169,6 +188,7 @@ const jobs = [
     html = replaceBlock(html, "list", blockList(), "index.html");
     return replaceBlock(html, "qa", blockQa(), "index.html");
   }],
+  ["faq.html", html => replaceBlock(html, "faq", blockFaq(), "faq.html")],
   ["ai-info.html", html => {
     html = replaceBlock(html, "aidate", blockAiDate(), "ai-info.html");
     return replaceBlock(html, "ailist", blockAiList(), "ai-info.html");

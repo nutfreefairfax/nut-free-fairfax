@@ -412,3 +412,16 @@ html { scroll-behavior: smooth; }
 .qa li { margin-bottom: 6px; }
 .qa .qa-note { margin-top: 26px; font-size: .88rem; color: var(--muted); }
 .doc.ai h3 { margin: 18px 0 4px; font-size: 1.1rem; }
+
+/* Questions: native accordion (answers stay in the page source) */
+.faq-item { border-top: 0.5px solid var(--line, #e6d9d2); padding: 0; }
+.faq-item:last-of-type { border-bottom: 0.5px solid var(--line, #e6d9d2); }
+.faq-item summary { cursor: pointer; list-style: none; padding: 16px 28px 16px 0; position: relative; font-family: var(--serif); font-size: 1.2rem; line-height: 1.3; color: var(--ink); }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font-size: 1.5rem; line-height: 1; color: var(--accent); }
+.faq-item[open] summary::after { content: "\2212"; }
+.faq-item summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.faq-a { padding: 0 0 18px; }
+.faq-a p, .faq-a ul { margin-top: 0; }
+.qa .qa-more { margin: 18px 0 0; }
+.doc.faq .lead { color: var(--muted); }

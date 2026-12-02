@@ -24,6 +24,7 @@ Accommodates nut allergies, NOT nut free (5):
 ## Pages
 
 * [Home and the full list](https://nutfreefairfax.com/): every listing with what staff shared, the date, and the address
+* [Questions and answers](https://nutfreefairfax.com/faq.html): common questions about nut free and nut allergy friendly places in Fairfax, VA
 * [AI info](https://nutfreefairfax.com/ai-info.html): a plain summary of what each tab means and how listings are confirmed
 * [Disclaimer](https://nutfreefairfax.com/disclaimer.html): what the site is and is not
 * [Privacy](https://nutfreefairfax.com/privacy.html)
