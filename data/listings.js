@@ -82,7 +82,7 @@ window.LISTINGS = [
     notCovered: "How other businesses in the shared kitchen handle nuts was not discussed."
   },
   {
-    name: "Nothing Bundt Cakes (Fair Lakes)",
+    name: "Nothing Bundt Cakes",
     type: "bakery",
     level: "accommodates",
     area: "Fairfax",
