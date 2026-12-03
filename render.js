@@ -107,11 +107,11 @@
         '<p class="important"><strong>Important:</strong> ' + esc(importantText(item)) + "</p>" +
         '<p class="verified">Last confirmed: ' + esc(prettyDate(item.lastVerified)) +
           (methodText(item.method) ? ", " + methodText(item.method) : "") + ago + "</p>" +
-        '<p class="links">' +
+        '<div class="links" data-nosnippet>' +
           (tel ? '<a href="tel:' + esc(tel) + '">Call ' + esc(item.phone) + "</a>" : "") +
           (site ? ' <a href="' + esc(site) + '" rel="noopener noreferrer nofollow">Website</a>' : "") +
-        "</p>" +
-        '<p class="addr">' + esc(item.address) + "</p>" +
+        "</div>" +
+        '<div class="addr" data-nosnippet>' + esc(item.address) + "</div>" +
         '<p class="report"><a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Correction: " + item.name) + '">See something out of date? Tell me.</a></p>' +
       "</article>"
     );
