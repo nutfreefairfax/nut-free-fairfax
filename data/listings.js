@@ -141,5 +141,25 @@ window.LISTINGS = [
       "The kitchen is shared.",
       "When asked whether they clean equipment for allergy requests, staff said yes and that they use precautions for nut allergies, such as almonds or walnuts."
     ]
+  },
+  {
+    name: "Chima Steakhouse (Tysons)",
+    type: "restaurant",
+    level: "accommodates",
+    area: "Tysons",
+    cuisine: "Brazilian steakhouse",
+    kitchen: "nuts",
+    address: "8010 Towers Crescent Dr Ste 100, Vienna, VA 22182",
+    phone: "703-639-3080",
+    website: "https://chimasteakhouse.com",
+    lastVerified: "2026-12-03",
+    method: "phone",
+    staffSaid: [
+      "Staff said nuts are used in a few salad bar items and in two desserts, the lava cake and the walnut cream.",
+      "The kitchen is shared, and staff said nut items are prepared separately.",
+      "Salad bar items with allergens have cards listing them. Items with nuts cannot be made without nuts, so guests need to avoid those.",
+      "Staff said the chefs do not use the same tools for nut items, and that the meats do not contain nuts."
+    ],
+    notCovered: "Which nuts are in the salad bar items was not discussed."
   }
 ];
