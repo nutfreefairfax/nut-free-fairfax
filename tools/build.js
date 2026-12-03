@@ -84,7 +84,7 @@ function qaItems() {
     rest1.length
       ? "<p>Yes. " + esc(and(rest1.map(whereLine))) + (rest1.length === 1 ? " is" : " are") + " confirmed nut free on the first tab. Call before you go.</p>"
       : "<p>Not yet. No restaurant on the list is confirmed nut free right now. I am still reaching out to more places." +
-        (rest2.length ? " " + esc(and(rest2.map(whereLine))) + (rest2.length === 1 ? " is" : " are") + " on the second tab, which means " + (rest2.length === 1 ? "it is" : "they are") + " not nut free. Call and ask before you go." : "") + "</p>"));
+        (rest2.length ? " Some restaurants are on the list because staff explained how they handle nuts, and they are not nut free. See the list to compare, and always call before you go." : "") + "</p>"));
 
   out.push(qa("What does &ldquo;Accommodates nut allergies&rdquo; mean?",
     "<p>It means the place is <strong>not nut free</strong>. These businesses may use or store peanuts or tree nuts, and cross contact is possible. I list them because staff explained how they handle allergy orders, such as baking those orders separately or checking ingredient sources. If you need a fully nut free kitchen, use the first tab, Business confirmed nut free.</p>"));
