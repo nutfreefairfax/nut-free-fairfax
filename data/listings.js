@@ -122,5 +122,25 @@ window.LISTINGS = [
       "Pine nuts are kept in the building, away from the food.",
       "Separate tools or surfaces are used for allergy orders when needed."
     ]
+  },
+  {
+    name: "Cafe Kindred",
+    type: "restaurant",
+    level: "accommodates",
+    area: "City of Falls Church",
+    cuisine: "Cafe",
+    kitchen: "nuts",
+    address: "450 N Washington St, Suite F, Falls Church, VA 22046",
+    phone: "571-327-2215",
+    website: "https://www.cafekindred.com",
+    lastVerified: "2026-12-03",
+    method: "phone",
+    staffSaid: [
+      "The cafe uses hazelnuts in its Nutella croissants.",
+      "Staff said hazelnuts are the only nuts used, and that there are no peanuts.",
+      "The kitchen is shared.",
+      "Staff said they take precautions when a guest mentions a nut allergy, but the kitchen is still shared."
+    ],
+    notCovered: "What the precautions involve was not discussed, and staff were not sure whether hazelnuts count as a tree nut."
   }
 ];
