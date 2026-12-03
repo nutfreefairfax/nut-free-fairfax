@@ -82,6 +82,10 @@
     return ({ phone: "by phone", email: "by email", message: "by message" })[m] || "";
   }
 
+  function methodLabel(m) {
+    return ({ phone: "Phone", email: "Email", message: "Message" })[m] || "";
+  }
+
   // opts.today: a YYYY-MM-DD date (build script). opts.fixed: leave out the "N days ago" part, so the saved HTML stays the same all day.
   function card(item, opts) {
     opts = opts || {};
@@ -95,7 +99,6 @@
         : '<span class="badge ok">Confirmed with the business</span>';
     var tel = (item.phone || "").replace(/[^0-9+]/g, "");
     var site = safeUrl(item.website);
-    var ago = opts.fixed ? "" : " (" + (age === 0 ? "today" : age === 1 ? "1 day ago" : age + " days ago") + ")";
     return (
       '<article class="card' + (old ? " is-old" : "") + (acc ? " is-acc" : "") + '">' +
         '<div class="card-top"><h3>' + esc(item.name) + "</h3>" + badge + "</div>" +
@@ -105,8 +108,8 @@
         '<p class="said-label">What the staff shared</p>' +
         saidList(item.staffSaid) +
         '<p class="important"><strong>Important:</strong> ' + esc(importantText(item)) + "</p>" +
-        '<p class="verified">Last confirmed: ' + esc(prettyDate(item.lastVerified)) +
-          (methodText(item.method) ? ", " + methodText(item.method) : "") + ago + "</p>" +
+        '<p class="verified"><strong>Last confirmed:</strong> ' + esc(prettyDate(item.lastVerified)) +
+          (methodLabel(item.method) ? '<span class="method">Confirmation method: ' + methodLabel(item.method) + "</span>" : "") + "</p>" +
         '<div class="links" data-nosnippet>' +
           (tel ? '<a href="tel:' + esc(tel) + '">Call ' + esc(item.phone) + "</a>" : "") +
           (site ? ' <a href="' + esc(site) + '" rel="noopener noreferrer nofollow">Website</a>' : "") +
