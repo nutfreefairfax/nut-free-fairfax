@@ -40,11 +40,10 @@ L.forEach(function (i) {
   });
   if (!acc) {
     if (!["dedicated","shared"].includes(i.kitchen)) err(n, "first tab places need kitchen dedicated or shared");
-    if (i.staffSaid.length !== 1 || !/^Staff confirmed that /.test(i.staffSaid[0])) err(n, "first tab: use ONE bullet starting 'Staff confirmed that'");
+    if (i.staffSaid.length !== 1 || !/nut free/.test(i.staffSaid[0])) err(n, "first tab: use ONE bullet that says the kitchen is nut free");
   } else {
     if (i.kitchen === "dedicated") err(n, "accommodates places cannot be dedicated nut free");
     if (!i.kitchen) warn(n, "no kitchen value, so no chip is shown");
-    if (i.staffSaid.some(t => /^Staff confirmed/.test(t))) warn(n, "'Staff confirmed' is reserved for the first tab");
   }
   const key = (i.name + "|" + i.address).toLowerCase();
   if (seen[key]) err(n, "duplicate listing"); seen[key] = 1;

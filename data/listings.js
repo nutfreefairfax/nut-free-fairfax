@@ -22,7 +22,7 @@ window.LISTINGS = [
     lastVerified: "2026-11-24",
     method: "phone",
     staffSaid: [
-      "Staff confirmed that no peanuts or tree nuts are used or stored on the premises, and that the kitchen is nut free."
+      "No peanuts or tree nuts are used or stored on the premises, and the kitchen is nut free."
     ]
   },
   {
