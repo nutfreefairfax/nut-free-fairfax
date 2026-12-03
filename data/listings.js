@@ -139,7 +139,7 @@ window.LISTINGS = [
       "The cafe uses hazelnuts in its Nutella croissants.",
       "Staff said hazelnuts are the only nuts used, and that there are no peanuts.",
       "The kitchen is shared.",
-      "Staff said they take precautions when a guest mentions a nut allergy, but the kitchen is still shared."
+      "When asked whether they clean equipment for allergy requests, staff said yes and that they use precautions for nut allergies, such as almonds or walnuts. The kitchen is still shared."
     ],
     notCovered: "What the precautions involve was not discussed, and staff were not sure whether hazelnuts count as a tree nut."
   }
