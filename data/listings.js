@@ -163,7 +163,7 @@ window.LISTINGS = [
     ]
   },
   {
-    name: "Great Harvest Bread Co (Vienna)",
+    name: "Great Harvest Bread Co",
     type: "bakery",
     level: "accommodates",
     area: "Vienna",
