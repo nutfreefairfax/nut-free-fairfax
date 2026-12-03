@@ -159,7 +159,6 @@ window.LISTINGS = [
       "The kitchen is shared, and staff said nut items are prepared separately.",
       "Salad bar items with allergens have cards listing them. Items with nuts cannot be made without nuts, so guests need to avoid those.",
       "Staff said the chefs do not use the same tools for nut items, and that the meats do not contain nuts."
-    ],
-    notCovered: "Which nuts are in the salad bar items was not discussed."
+    ]
   }
 ];
