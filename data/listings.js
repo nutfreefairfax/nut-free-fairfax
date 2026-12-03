@@ -138,7 +138,7 @@ window.LISTINGS = [
     method: "phone",
     staffSaid: [
       "The cafe uses hazelnuts in its Nutella croissants.",
-      "Staff said hazelnuts are the only nuts used, and that there are no peanuts.",
+      "Hazelnuts are the only nuts used, and there are no peanuts.",
       "The kitchen is shared.",
       "When asked whether they clean equipment for allergy requests, staff said yes and that they use precautions for nut allergies, such as almonds or walnuts."
     ]
@@ -174,11 +174,11 @@ window.LISTINGS = [
     lastVerified: "2026-12-03",
     method: "phone",
     staffSaid: [
-      "Staff said no peanuts are used in any of their facilities.",
-      "Staff mentioned almonds and walnuts, and said they cannot promise products stay free of contact with them.",
+      "No peanuts are used in any of their facilities.",
+      "Almonds and walnuts were mentioned, and the bakery cannot promise products stay free of contact with them.",
       "The kitchen is shared, with no designated area for nut items.",
-      "Staff said equipment is cleaned between each bread and product.",
-      "Staff said cross contact is a concern mainly for people who are severely allergic."
+      "Equipment is cleaned between each bread and product.",
+      "Cross contact is a concern mainly for people who are severely allergic."
     ],
     notCovered: "The full list of tree nuts used was not confirmed."
   }
