@@ -71,7 +71,7 @@ function qaItems() {
 
   out.push(qa("Where can I find nut free restaurants and bakeries in Fairfax, VA?",
     "<p>Nut Free Fairfax is a free list I keep for Fairfax County, the City of Fairfax, and the City of Falls Church, Virginia. I contact each place and write down what staff shared, with the date. As of " + esc(latestPretty) + ", " +
-    plural(t1.length, "place", "places") + " " + oneVerb(t1.length) + " confirmed nut free on the first tab" + (t1.length ? ": " + esc(and(t1.map(i => i.name))) : "") + ". " +
+    plural(t1.length, "place", "places") + " " + oneVerb(t1.length) + " confirmed nut free on the first tab" + ". " +
     plural(t2.length, "more place", "more places") + " " + oneVerb(t2.length) + " on the second tab. Those are not nut free.</p>"));
 
   out.push(qa("Is there a nut free bakery in Fairfax or Springfield, VA?",
