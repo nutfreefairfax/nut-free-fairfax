@@ -161,5 +161,25 @@ window.LISTINGS = [
       "Salad bar items with allergens have cards listing them. Items with nuts cannot be made without nuts, so guests need to avoid those.",
       "Staff said the chefs do not use the same tools for nut items, and that the meats do not contain nuts."
     ]
+  },
+  {
+    name: "Great Harvest Bread Co (Vienna)",
+    type: "bakery",
+    level: "accommodates",
+    area: "Vienna",
+    cuisine: "Bakery",
+    kitchen: "nuts",
+    address: "136 Church St NW, Vienna, VA 22180",
+    phone: "703-938-0921",
+    lastVerified: "2026-12-03",
+    method: "phone",
+    staffSaid: [
+      "Staff said no peanuts are used in any of their facilities.",
+      "Staff mentioned almonds and walnuts, and said they cannot promise products stay free of contact with them.",
+      "The kitchen is shared, with no designated area for nut items.",
+      "Staff said equipment is cleaned between each bread and product.",
+      "Staff said cross contact is a concern mainly for people who are severely allergic."
+    ],
+    notCovered: "The full list of tree nuts used was not confirmed."
   }
 ];
