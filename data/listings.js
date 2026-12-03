@@ -180,6 +180,6 @@ window.LISTINGS = [
       "Equipment is cleaned between each bread and product.",
       "Cross contact is a concern mainly for people who are severely allergic."
     ],
-    notCovered: "The full list of tree nuts used was not confirmed."
+    notCovered: "Other tree nuts were not discussed."
   }
 ];
