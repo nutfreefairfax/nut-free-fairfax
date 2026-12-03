@@ -101,7 +101,7 @@
     var site = safeUrl(item.website);
     return (
       '<article class="card' + (old ? " is-old" : "") + (acc ? " is-acc" : "") + '">' +
-        '<div class="card-top"><h3>' + esc(item.name) + "</h3>" + badge + "</div>" +
+        '<div class="card-top"><h3>' + esc(item.cardTitle || item.name) + "</h3>" + badge + "</div>" +
         '<p class="meta">' + esc([item.type, item.cuisine, item.area].filter(Boolean).join(" · ")) + "</p>" +
         kitchenChip(item.kitchen) +
         (acc ? '<p class="warn-line">This is not a nut free kitchen. Call before you go and tell them about your allergy.</p>' : "") +
