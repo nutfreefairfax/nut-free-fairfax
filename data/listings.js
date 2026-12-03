@@ -143,13 +143,13 @@ window.LISTINGS = [
     ]
   },
   {
-    name: "Chima Steakhouse (Tysons)",
+    name: "Chima Steakhouse",
     type: "restaurant",
     level: "accommodates",
     area: "Tysons",
     cuisine: "Brazilian steakhouse",
     kitchen: "nuts",
-    address: "8010 Towers Crescent Dr Ste 100, Vienna, VA 22182",
+    address: "8010 Towers Crescent Dr, Tysons, VA 22182",
     phone: "703-639-3080",
     website: "https://chimasteakhouse.com",
     lastVerified: "2026-12-03",
