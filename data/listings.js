@@ -140,7 +140,6 @@ window.LISTINGS = [
       "Staff said hazelnuts are the only nuts used, and that there are no peanuts.",
       "The kitchen is shared.",
       "When asked whether they clean equipment for allergy requests, staff said yes and that they use precautions for nut allergies, such as almonds or walnuts. The kitchen is still shared."
-    ],
-    notCovered: "What the precautions involve was not discussed, and staff were not sure whether hazelnuts count as a tree nut."
+    ]
   }
 ];
