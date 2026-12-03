@@ -41,7 +41,7 @@ window.LISTINGS = [
       "The bakery uses walnuts and pistachios.",
       "The bakery does not use peanuts.",
       "Allergy orders are prepared separately, and ingredient sources are checked before they are added.",
-      "Staff estimate that about 90% of products contain no nuts."
+      "The bakery estimates that about 90% of products contain no nuts."
     ],
     notCovered: "Other tree nuts were not discussed."
   },
@@ -77,7 +77,7 @@ window.LISTINGS = [
       "The bakery uses and stores peanuts and all tree nuts in the facility.",
       "Utensils and equipment are shared and are sanitized between uses.",
       "Allergy orders are made first, after the area is checked for allergens.",
-      "Staff advise customers with a severe allergy that it may not be the best choice, because cross contact is possible."
+      "Customers with a severe allergy are advised that it may not be the best choice, because cross contact is possible."
     ],
     notCovered: "How other businesses in the shared kitchen handle nuts was not discussed."
   },
@@ -96,7 +96,7 @@ window.LISTINGS = [
     method: "phone",
     staffSaid: [
       "The bakery does not currently use or store peanuts, but peanut flavored cakes are sometimes offered for a short time.",
-      "Peanut flavored cakes are labeled and staff try to package them separately.",
+      "Peanut flavored cakes are labeled, and the bakery tries to package them separately.",
       "The kitchen is not completely nut free.",
       "Some ingredients are labeled as processed in a facility that may have nuts.",
       "People eat lunch inside the facility, so nuts may be present.",
@@ -140,7 +140,7 @@ window.LISTINGS = [
       "The cafe uses hazelnuts in its Nutella croissants.",
       "Hazelnuts are the only nuts used, and there are no peanuts.",
       "The kitchen is shared.",
-      "When asked whether they clean equipment for allergy requests, staff said yes and that they use precautions for nut allergies, such as almonds or walnuts."
+      "Equipment is cleaned for allergy requests, and precautions are used for nut allergies, such as almonds or walnuts."
     ]
   },
   {
@@ -156,10 +156,10 @@ window.LISTINGS = [
     lastVerified: "2026-12-03",
     method: "phone",
     staffSaid: [
-      "Staff said nuts are used in a few salad bar items and in two desserts, the lava cake and the walnut cream.",
-      "The kitchen is shared, and staff said nut items are prepared separately.",
+      "Nuts are used in a few salad bar items and in two desserts, the lava cake and the walnut cream.",
+      "The kitchen is shared, and nut items are prepared separately.",
       "Salad bar items with allergens have cards listing them. Items with nuts cannot be made without nuts, so guests need to avoid those.",
-      "Staff said the chefs do not use the same tools for nut items, and that the meats do not contain nuts."
+      "The chefs do not use the same tools for nut items, and the meats do not contain nuts."
     ]
   },
   {
