@@ -74,8 +74,8 @@
     if (levelOf(item) !== "accommodates") {
       return "This is what staff shared, not an inspection. " + (item.notCovered ? item.notCovered + " " : "") + contact;
     }
-    return "This covers what staff shared, not individual ingredients or products. " +
-      (item.notCovered ? item.notCovered + " " : "") + contact;
+    return "This covers what staff shared. " +
+      (item.notCovered ? item.notCovered + " " : "") + "Contact the " + noun + " to confirm.";
   }
 
   function methodText(m) {
