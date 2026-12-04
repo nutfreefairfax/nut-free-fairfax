@@ -181,5 +181,28 @@ window.LISTINGS = [
       "Cross contact is a concern mainly for people who are severely allergic."
     ],
     notCovered: "Other tree nuts were not discussed."
+  },
+  {
+    name: "Terra's Ice Cream, Coffee, and Sweets",
+    cardTitle: "Terra's Ice Cream",
+    type: "restaurant",
+    level: "accommodates",
+    area: "Vienna",
+    cuisine: "Ice cream shop",
+    kitchen: "nuts",
+    address: "2070 Chain Bridge Rd, Suite 180, Vienna, VA 22182",
+    phone: "703-712-7912",
+    website: "https://terrasicecream.com",
+    lastVerified: "2026-12-04",
+    method: "phone",
+    staffSaid: [
+      "The shop uses peanuts and tree nuts.",
+      "Nut items are kept separate from the rest.",
+      "Special nut free scoops are used for allergy orders.",
+      "The ice cream is sectioned off, with the nut flavors grouped together so they cannot get into the others.",
+      "For a severe allergy, a new tub of ice cream can be opened.",
+      "A full list of products with peanuts and tree nuts is kept, and allergens are listed on the ice cream display."
+    ],
+    notCovered: "How equipment is cleaned between uses was not discussed."
   }
 ];
