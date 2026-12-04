@@ -67,14 +67,11 @@
       : "";
   }
 
-  // The standard Important line. Two fixed versions, one per tab. Only the optional notCovered sentence changes per place.
+  // The standard Important line. The same wording on both tabs. Only the optional notCovered sentence changes per place.
   function importantText(item) {
     var noun = item.type === "restaurant" ? "restaurant" : "bakery";
     var contact = "Contact the " + noun + " directly to confirm its current practices.";
-    if (levelOf(item) !== "accommodates") {
-      return "This is what staff shared, not an inspection. " + (item.notCovered ? item.notCovered + " " : "") + contact;
-    }
-    return (item.notCovered ? item.notCovered + " " : "") + "Contact the " + noun + " to confirm.";
+    return "This is what staff shared, not an inspection. " + (item.notCovered ? item.notCovered + " " : "") + contact;
   }
 
   function methodText(m) {
