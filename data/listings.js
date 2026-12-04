@@ -202,7 +202,6 @@ window.LISTINGS = [
       "The ice cream is sectioned off, with the nut flavors grouped together so they cannot get into the others.",
       "For a severe allergy, a new tub of ice cream can be opened.",
       "A full list of products with peanuts and tree nuts is kept, and allergens are listed on the ice cream display."
-    ],
-    notCovered: "How equipment is cleaned between uses was not discussed."
+    ]
   }
 ];
