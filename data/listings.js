@@ -19,8 +19,8 @@ window.LISTINGS = [
     address: "6230-A Rolling Rd, Springfield, VA 22152",
     phone: "571-336-2280",
     website: "https://obubblebakery.com",
-    lastVerified: "2026-11-24",
-    method: "phone",
+    lastVerified: "2026-12-04",
+    method: "email",
     staffSaid: [
       "No peanuts or tree nuts are used or stored on the premises, and the kitchen is nut free."
     ]
