@@ -181,25 +181,5 @@ window.LISTINGS = [
       "Cross contact is a concern mainly for people who are severely allergic."
     ],
     notCovered: "Other tree nuts were not discussed."
-  },
-  {
-    name: "Roots Natural Kitchen (Fairfax)",
-    cardTitle: "Roots Natural Kitchen",
-    type: "restaurant",
-    level: "accommodates",
-    area: "City of Fairfax",
-    cuisine: "Healthy bowls",
-    kitchen: "nuts",
-    address: "9444 Fairfax Blvd, Fairfax, VA 22031",
-    phone: "571-479-3225",
-    website: "https://www.rootsnaturalkitchen.com",
-    lastVerified: "2026-11-24",
-    method: "phone",
-    staffSaid: [
-      "Almonds are the only tree nuts used.",
-      "No peanuts are used.",
-      "The oven and equipment are shared with the toasted almonds."
-    ],
-    notCovered: "How allergy orders are handled was not discussed."
   }
 ];
