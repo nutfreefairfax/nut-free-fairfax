@@ -167,7 +167,7 @@ window.LISTINGS = [
     type: "bakery",
     level: "accommodates",
     area: "Vienna",
-    cuisine: "Bakery",
+    cuisine: "Bread and cookies",
     kitchen: "nuts",
     address: "136 Church St NW, Vienna, VA 22180",
     phone: "703-938-0921",
