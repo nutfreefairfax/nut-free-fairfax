@@ -110,7 +110,7 @@ select {
   text-decoration: none; font-weight: 600; font-size: .95rem;
 }
 .links a:first-child { background: var(--accent); color: #fff; }
-.addr { margin: 14px 0 0; font-size: .9rem; color: var(--muted); }
+.addr { margin: 14px 0 0; font-size: 1rem; font-weight: 600; color: var(--ink); }
 
 /* Boxes */
 .box { margin-top: 44px; padding: 26px 24px; background: var(--accent-soft); border-radius: 18px; }
