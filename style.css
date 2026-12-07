@@ -257,6 +257,7 @@ html { scroll-behavior: smooth; }
 
 /* Wider list section: heading, note, filters and cards all share the same edges */
 #list-section { max-width: 940px; }
+#list-section .disclaimer { background: #fff; }
 .disclaimer { padding: 22px 30px; }
 @media (max-width: 520px) { .disclaimer { padding: 16px 20px; } }
 
