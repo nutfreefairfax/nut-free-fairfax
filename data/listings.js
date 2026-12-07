@@ -222,5 +222,45 @@ window.LISTINGS = [
       "Staff use different gloves each time they handle the peanut donuts.",
       "Everything for the peanut donuts is kept separate, including utensils."
     ]
+  },
+  {
+    name: "Bakeshop (Falls Church)",
+    cardTitle: "Bakeshop",
+    type: "bakery",
+    level: "accommodates",
+    area: "City of Falls Church",
+    cuisine: "Bakery",
+    kitchen: "nuts",
+    address: "100 E Fairfax St, Falls Church, VA 22046",
+    phone: "703-533-0002",
+    website: "https://www.bakeshopva.com",
+    lastVerified: "2026-12-07",
+    method: "phone",
+    staffSaid: [
+      "The bakery uses peanuts, pecans and pistachios. Staff said those are the only nuts they have.",
+      "Staff said there is always a small chance of cross contact, but they try not to mix nut items with anything else.",
+      "Everything with nuts is labeled.",
+      "Staff said all three Bakeshop locations carry the same items."
+    ]
+  },
+  {
+    name: "Bakeshop (Vienna)",
+    cardTitle: "Bakeshop",
+    type: "bakery",
+    level: "accommodates",
+    area: "Vienna",
+    cuisine: "Bakery",
+    kitchen: "nuts",
+    address: "421 Maple Ave E, Vienna, VA 22180",
+    phone: "571-407-5503",
+    website: "https://www.bakeshopva.com",
+    lastVerified: "2026-12-07",
+    method: "phone",
+    staffSaid: [
+      "The bakery uses peanuts, pecans and pistachios. Staff said those are the only nuts they have.",
+      "Staff said there is always a small chance of cross contact, but they try not to mix nut items with anything else.",
+      "Everything with nuts is labeled.",
+      "Staff said all three Bakeshop locations carry the same items."
+    ]
   }
 ];
