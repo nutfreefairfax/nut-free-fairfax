@@ -171,6 +171,7 @@ window.LISTINGS = [
     kitchen: "nuts",
     address: "136 Church St NW, Vienna, VA 22180",
     phone: "703-938-0921",
+    website: "https://darngoodbread.com",
     lastVerified: "2026-12-03",
     method: "phone",
     staffSaid: [
