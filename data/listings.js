@@ -203,5 +203,24 @@ window.LISTINGS = [
       "For a severe allergy, a new tub of ice cream can be opened.",
       "A full list of products with peanuts and tree nuts is kept, and allergens are listed on the ice cream display."
     ]
+  },
+  {
+    name: "Texas Donut",
+    type: "bakery",
+    level: "accommodates",
+    area: "Vienna",
+    cuisine: "Donut shop",
+    kitchen: "nuts",
+    address: "167 Glyndon St SE, Vienna, VA 22180",
+    phone: "571-407-5048",
+    lastVerified: "2026-12-07",
+    method: "phone",
+    staffSaid: [
+      "The shop uses peanuts on some donuts.",
+      "When asked about other nuts, staff said it is just peanuts on the donut.",
+      "Donuts with peanuts are packaged separately.",
+      "Staff use different gloves each time they handle the peanut donuts.",
+      "Everything for the peanut donuts is kept separate, including utensils."
+    ]
   }
 ];
