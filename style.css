@@ -456,3 +456,8 @@ html { scroll-behavior: smooth; }
 .doc.wide p { margin: 0 0 16px; }
 .doc.wide li { margin: 6px 0; }
 @media (max-width: 520px) { .doc.wide p, .doc.wide li { font-size: 1.05rem; } }
+
+/* Button under the first tab that points to the second tab */
+.more-tab { text-align: center; margin: 22px 0 0; padding: 18px 16px; border: 1px dashed var(--warn-line); border-radius: 14px; }
+.more-tab p { margin: 0 0 12px; font-weight: 600; }
+.more-tab .btn { cursor: pointer; font-family: inherit; font-size: .78rem; padding: 12px 22px; letter-spacing: .08em; line-height: 1.4; }

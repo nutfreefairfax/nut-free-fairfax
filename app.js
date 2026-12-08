@@ -31,6 +31,15 @@
       '<p class="empty">' + (noneInTab
         ? "I'm reaching out to businesses now. The first places will show up here soon."
         : "Nothing here yet. Try a different area or type.") + "</p>";
+    // On the first tab, point to the second tab so visitors do not think the list is only one place.
+    var accN = countFor("accommodates");
+    if (currentLevel === "nutfree" && accN > 0) {
+      var only = countFor("nutfree") === 1;
+      listEl.innerHTML += '<div class="more-tab"><p>' +
+        (only ? "That\u2019s the only fully nut free kitchen so far." : "Looking for more options?") +
+        '</p><button type="button" class="btn ghost" data-go="accommodates">See ' + accN +
+        (accN === 1 ? " place that accommodates" : " places that accommodate") + " nut allergies</button></div>";
+    }
     countEl.textContent = items.length + (items.length === 1 ? " place" : " places");
     tabNoteEl.innerHTML = R.TAB_NOTES[currentLevel];
     tabNoteEl.hidden = !R.TAB_NOTES[currentLevel];
@@ -68,6 +77,14 @@
 
   Array.prototype.forEach.call(tabBtns, function (b) {
     b.addEventListener("click", function () { setTab(b.getAttribute("data-level")); });
+  });
+
+  listEl.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-go]") : null;
+    if (!b) return;
+    setTab(b.getAttribute("data-go"));
+    var tabs = document.querySelector(".tabs");
+    if (tabs && tabs.scrollIntoView) tabs.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   [areaEl, typeEl, hideOldEl].forEach(function (el) {
