@@ -364,7 +364,7 @@ html { scroll-behavior: smooth; }
   .nav-links a { letter-spacing: .1em; }
   .nav-links a.pill { padding: 8px 13px; }
   .logo { font-size: 1.1rem; }
-  .nav-links a[href="blog/"], .nav-links a[href="index.html"] { display: inline; }
+  .nav-links a[href="blog/"], .nav-links a[href="index.html"], .nav-links a[href="#tabs"], .nav-links a[href="/#tabs"] { display: inline; }
 }
 
 /* Disclaimer sub headings */
@@ -464,3 +464,12 @@ html { scroll-behavior: smooth; }
 
 /* Links to #tabs land with the tabs just under the sticky menu */
 #tabs { scroll-margin-top: 84px; }
+
+/* Phones: fit The list, Blog and Get updates on one line */
+@media (max-width: 440px) {
+  .nav-links { gap: 9px; }
+  .nav-links a { font-size: .68rem; letter-spacing: .05em; }
+  .nav-links a.pill { padding: 8px 10px; }
+  .logo { font-size: 1.02rem; }
+}
+#tabs { scroll-margin-top: 104px; }
