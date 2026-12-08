@@ -92,8 +92,10 @@
   });
 
   // Stats strip
+  document.getElementById("statTotal").textContent = LISTINGS.length;
+  document.getElementById("statTotalLabel").textContent = LISTINGS.length === 1 ? "place listed" : "places listed";
   document.getElementById("statCount").textContent = countFor("nutfree");
-  document.getElementById("statLabel").textContent = countFor("nutfree") === 1 ? "business confirmed nut free kitchen" : "business confirmed nut free kitchens";
+  document.getElementById("statLabel").textContent = countFor("nutfree") === 1 ? "confirmed nut free kitchen" : "confirmed nut free kitchens";
   if (LISTINGS.length) {
     document.getElementById("statUpdated").textContent = R.prettyDate(R.latestDate(LISTINGS));
   }

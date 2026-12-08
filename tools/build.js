@@ -30,8 +30,10 @@ function oneVerb(n) { return n === 1 ? "is" : "are"; }
 
 // ---------- index.html blocks ----------
 function blockStrip() {
-  const label = t1.length === 1 ? "business confirmed nut free kitchen" : "business confirmed nut free kitchens";
-  return '<p><strong id="statCount">' + t1.length + '</strong> <span id="statLabel">' + label + "</span></p>\n" +
+  const total = t1.length + t2.length;
+  const label = t1.length === 1 ? "confirmed nut free kitchen" : "confirmed nut free kitchens";
+  return '<p><strong id="statTotal">' + total + '</strong> <span id="statTotalLabel">' + (total === 1 ? "place listed" : "places listed") + "</span></p>\n" +
+    '      <p><strong id="statCount">' + t1.length + '</strong> <span id="statLabel">' + label + "</span></p>\n" +
     '      <p>Last updated <strong id="statUpdated">' + esc(latestPretty) + "</strong></p>";
 }
 
