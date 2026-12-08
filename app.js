@@ -37,7 +37,7 @@
       var only = countFor("nutfree") === 1;
       listEl.innerHTML += '<div class="more-tab"><p>' +
         (only ? "That\u2019s the only fully nut free kitchen so far." : "Looking for more options?") +
-        '</p><button type="button" class="btn ghost" data-go="accommodates">See ' + accN +
+        '</p><button type="button" class="btn" data-go="accommodates">See ' + accN +
         (accN === 1 ? " place that accommodates" : " places that accommodate") + " nut allergies</button></div>";
     }
     countEl.textContent = items.length + (items.length === 1 ? " place" : " places");
