@@ -458,6 +458,6 @@ html { scroll-behavior: smooth; }
 @media (max-width: 520px) { .doc.wide p, .doc.wide li { font-size: 1.05rem; } }
 
 /* Button under the first tab that points to the second tab */
-.more-tab { text-align: center; margin: 22px 0 0; padding: 20px 16px; background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 14px; }
+.more-tab { text-align: center; margin: 22px 0 0; padding: 18px 16px; border: 1px dashed var(--warn-line); border-radius: 14px; }
 .more-tab p { margin: 0 0 12px; font-weight: 600; }
-.more-tab .btn { cursor: pointer; font-family: inherit; font-size: .82rem; font-weight: 700; padding: 14px 24px; letter-spacing: .08em; line-height: 1.4; width: 100%; max-width: 420px; }
+.more-tab .btn { cursor: pointer; font-family: inherit; font-size: .9rem; font-weight: 800; padding: 14px 22px; letter-spacing: .06em; line-height: 1.4; border-width: 2px; width: 100%; max-width: 420px; }
