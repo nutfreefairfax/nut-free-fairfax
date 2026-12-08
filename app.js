@@ -36,7 +36,7 @@
     if (currentLevel === "nutfree" && accN > 0) {
       var only = countFor("nutfree") === 1;
       listEl.innerHTML += '<div class="more-tab"><p>' +
-        (only ? "It\u2019s the only fully nut-free kitchen currently listed." : "Looking for more options?") +
+        (only ? "It\u2019s the only fully nut free kitchen currently listed." : "Looking for more options?") +
         '</p><button type="button" class="btn ghost" data-go="accommodates">See ' + accN +
         (accN === 1 ? " place that accommodates" : " places that accommodate") + " nut allergies</button></div>";
     }
