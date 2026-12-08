@@ -473,3 +473,13 @@ html { scroll-behavior: smooth; }
   .logo { font-size: 1.02rem; }
 }
 #tabs { scroll-margin-top: 104px; }
+
+/* Snack brands page: each brand is its own card so it stands out from the intro */
+.card.brand { margin: 22px 0; padding: 22px 22px 24px; }
+.card.brand h2 { margin: 0 0 10px; font-size: 1.5rem; color: var(--ink); }
+.card.brand p { margin: 0 0 10px; }
+.card.brand .brand-products { color: var(--muted); }
+.card.brand .updated { margin: 12px 0 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.card.brand .brand-buy { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.card.brand .brand-buy span { font-weight: 700; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.card.brand .brand-buy .btn { text-align: center; text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 700; padding: 13px 20px; border-width: 2px; }
