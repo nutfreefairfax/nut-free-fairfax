@@ -263,5 +263,26 @@ window.LISTINGS = [
       "Everything with nuts is labeled.",
       "Staff said all three Bakeshop locations carry the same items."
     ]
+  },
+  {
+    name: "Playa Bowls",
+    type: "restaurant",
+    level: "accommodates",
+    area: "Fairfax",
+    cuisine: "Smoothie and acai bowls",
+    kitchen: "nuts",
+    address: "2910 District Ave, Fairfax, VA 22031",
+    website: "https://www.playabowls.com/location/fairfax",
+    lastVerified: "2026-12-09",
+    method: "phone",
+    staffSaid: [
+      "Peanut butter is used in some smoothies and bowls.",
+      "The banana smoothie base is made with almond milk.",
+      "The granola is made in a factory that contains nuts, so cross contact is possible.",
+      "The allergen menu covers only the recent special items, not the full menu.",
+      "For an allergy order, staff clean the blender, wear gloves and use separate utensils.",
+      "Toppings with nuts or tree nuts are kept separate from the ones without."
+    ],
+    notCovered: "Ingredients outside the smoothie bases, granola and toppings were not discussed."
   }
 ];
