@@ -272,6 +272,7 @@ window.LISTINGS = [
     cuisine: "Smoothie and acai bowls",
     kitchen: "nuts",
     address: "2910 District Ave, Fairfax, VA 22031",
+    phone: "703-854-1688",
     website: "https://www.playabowls.com/location/fairfax",
     lastVerified: "2026-12-09",
     method: "phone",
