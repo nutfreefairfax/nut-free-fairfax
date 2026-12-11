@@ -226,7 +226,6 @@ window.LISTINGS = [
   },
   {
     name: "Bakeshop (Falls Church)",
-    cardTitle: "Bakeshop",
     type: "bakery",
     level: "accommodates",
     area: "City of Falls Church",
@@ -246,7 +245,6 @@ window.LISTINGS = [
   },
   {
     name: "Bakeshop (Vienna)",
-    cardTitle: "Bakeshop",
     type: "bakery",
     level: "accommodates",
     area: "Vienna",
@@ -287,7 +285,7 @@ window.LISTINGS = [
     notCovered: "Ingredients outside the smoothie bases, granola and toppings were not discussed."
   },
   {
-    name: "True Food Kitchen (Mosaic District)",
+    name: "True Food Kitchen (Fairfax)",
     type: "restaurant",
     level: "accommodates",
     area: "Fairfax",
@@ -309,7 +307,7 @@ window.LISTINGS = [
     ]
   },
   {
-    name: "True Food Kitchen (Reston Town Center)",
+    name: "True Food Kitchen (Reston)",
     type: "restaurant",
     level: "accommodates",
     area: "Reston",
