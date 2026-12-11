@@ -1,5 +1,5 @@
 // Home page: shows the newest blog posts, read from blog/index.html so nothing has to be updated by hand.
-// If anything fails, the section stays hidden.
+// If anything fails, the plain HTML already in the homepage stays as it is.
 (function () {
   var box = document.getElementById("from-blog");
   var list = document.getElementById("blogStrip");
@@ -10,6 +10,7 @@
       var doc = new DOMParser().parseFromString(html, "text/html");
       var items = doc.querySelectorAll(".post-list li");
       if (!items.length) return;
+      var fresh = [];
       Array.prototype.slice.call(items, 0, 3).forEach(function (li) {
         var n = document.importNode(li, true);
         Array.prototype.forEach.call(n.querySelectorAll("a[href]"), function (a) {
@@ -25,8 +26,11 @@
           while (h.firstChild) h3.appendChild(h.firstChild);
           h.parentNode.replaceChild(h3, h);
         });
-        list.appendChild(n);
+        fresh.push(n);
       });
+      // The homepage already has these posts in plain HTML. Replace them with the latest from the blog page, so nothing shows twice.
+      while (list.firstChild) list.removeChild(list.firstChild);
+      fresh.forEach(function (n) { list.appendChild(n); });
       box.hidden = false;
     })
     .catch(function () {});
