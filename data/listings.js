@@ -287,7 +287,7 @@ window.LISTINGS = [
     notCovered: "Ingredients outside the smoothie bases, granola and toppings were not discussed."
   },
   {
-    name: "True Food Kitchen",
+    name: "True Food Kitchen (Mosaic District)",
     type: "restaurant",
     level: "accommodates",
     area: "Fairfax",
@@ -305,7 +305,29 @@ window.LISTINGS = [
       "For an allergy order, the server marks it on the ticket, and the cook notes it and uses separate tools and cutting boards.",
       "The chef checks the dish, and a manager takes it to the table.",
       "Some ingredients they bring in may be made in the same facility as peanuts or other nuts.",
-      "These answers apply to all True Food Kitchen locations."
+      "The company said these answers apply to all True Food Kitchen locations."
+    ]
+  },
+  {
+    name: "True Food Kitchen (Reston Town Center)",
+    type: "restaurant",
+    level: "accommodates",
+    area: "Reston",
+    cuisine: "Healthy American",
+    kitchen: "nuts",
+    address: "11901 Democracy Dr, Reston, VA 20190",
+    phone: "571-926-8251",
+    website: "https://www.truefoodkitchen.com/reston",
+    lastVerified: "2026-12-10",
+    method: "email",
+    staffSaid: [
+      "Peanuts are not currently used or stored.",
+      "Tree nuts are used and stored: almonds and almond butter, pistachios and walnuts.",
+      "It is not a nut free kitchen.",
+      "For an allergy order, the server marks it on the ticket, and the cook notes it and uses separate tools and cutting boards.",
+      "The chef checks the dish, and a manager takes it to the table.",
+      "Some ingredients they bring in may be made in the same facility as peanuts or other nuts.",
+      "The company said these answers apply to all True Food Kitchen locations."
     ]
   }
 ];
