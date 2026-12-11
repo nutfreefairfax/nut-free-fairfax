@@ -182,6 +182,18 @@ function replaceBlock(html, name, content, file) {
   return html.replace(re, (m, a, b) => a + "\n      " + content + "\n      " + b);
 }
 
+// New pages that show only the bakeries. Each block between its BUILD markers is rewritten from data/listings.js.
+function bakeryCards(level) {
+  const items = R.inLevel(L, level).filter(i => i.type === "bakery");
+  return items.map(i => R.card(i, { today: today, fixed: true })).join("\n        ") || '<p class="empty">None yet.</p>';
+}
+function bakeryPage(prefix) {
+  return html => {
+    html = replaceBlock(html, prefix + "1", bakeryCards("nutfree"), prefix);
+    return replaceBlock(html, prefix + "2", bakeryCards("accommodates"), prefix);
+  };
+}
+
 const jobs = [
   ["index.html", html => {
     html = replaceBlock(html, "strip", blockStrip(), "index.html");
@@ -191,6 +203,8 @@ const jobs = [
     return replaceBlock(html, "qa", blockQa(), "index.html");
   }],
   ["faq.html", html => replaceBlock(html, "faq", blockFaq(), "faq.html")],
+  ["nut-free-bakeries.html", bakeryPage("bakeries")],
+  ["nut-free-birthday-cakes-fairfax.html", bakeryPage("cakes")],
   ["ai-info.html", html => {
     html = replaceBlock(html, "aidate", blockAiDate(), "ai-info.html");
     return replaceBlock(html, "ailist", blockAiList(), "ai-info.html");
