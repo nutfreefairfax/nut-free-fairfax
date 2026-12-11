@@ -285,5 +285,27 @@ window.LISTINGS = [
       "Toppings with nuts or tree nuts are kept separate from the ones without."
     ],
     notCovered: "Ingredients outside the smoothie bases, granola and toppings were not discussed."
+  },
+  {
+    name: "True Food Kitchen",
+    type: "restaurant",
+    level: "accommodates",
+    area: "Fairfax",
+    cuisine: "Healthy American",
+    kitchen: "nuts",
+    address: "2910 District Ave, Suite 170, Fairfax, VA 22031",
+    phone: "571-326-1616",
+    website: "https://www.truefoodkitchen.com",
+    lastVerified: "2026-12-10",
+    method: "email",
+    staffSaid: [
+      "Peanuts are not currently used or stored.",
+      "Tree nuts are used and stored: almonds and almond butter, pistachios and walnuts.",
+      "It is not a nut free kitchen.",
+      "For an allergy order, the server marks it on the ticket, and the cook notes it and uses separate tools and cutting boards.",
+      "The chef checks the dish, and a manager takes it to the table.",
+      "Some ingredients they bring in may be made in the same facility as peanuts or other nuts.",
+      "These answers apply to all True Food Kitchen locations."
+    ]
   }
 ];
