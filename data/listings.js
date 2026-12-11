@@ -329,7 +329,7 @@ window.LISTINGS = [
     ]
   },
   {
-    name: "Burtons Grill & Bar",
+    name: "Burtons Grill & Bar (Kingstowne)",
     type: "restaurant",
     level: "accommodates",
     area: "Kingstowne",
@@ -342,12 +342,12 @@ window.LISTINGS = [
     method: "phone",
     staffSaid: [
       "Walnuts and almonds are kept in the restaurant.",
-      "Two staff members said the restaurant is peanut free.",
-      "Some specials use nuts, for example a salmon dish with an almond Romesco sauce. Staff said it can be ordered without the sauce.",
+      "The restaurant is peanut free.",
+      "Some specials use nuts, for example a salmon dish with an almond Romesco sauce, which can be ordered without the sauce.",
       "Guests are asked about allergies at the door.",
-      "For allergy orders, staff said they use the proper dishes and utensils and change gloves to avoid cross contamination.",
+      "For allergy orders, the proper dishes and utensils are used and gloves are changed to avoid cross contamination.",
       "The server helps guests choose what to order.",
-      "Staff said they consider themselves allergy specialists."
+      "The manager described the restaurant as allergy specialists."
     ],
     notCovered: "Other tree nuts and packaged ingredients were not discussed."
   }
