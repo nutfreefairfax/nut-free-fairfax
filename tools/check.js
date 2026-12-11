@@ -6,7 +6,7 @@ const root = path.join(__dirname, "..");
 const ctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, "data/listings.js"), "utf8"), ctx);
 const L = ctx.window.LISTINGS || [];
-const AREAS = ["Annandale","Burke","Centreville","Chantilly","City of Fairfax","City of Falls Church","Clifton","Fairfax","Great Falls","Herndon","Lorton","McLean","Reston","Springfield","Tysons","Vienna"];
+const AREAS = ["Alexandria (Fairfax County)","Annandale","Burke","Centreville","Chantilly","City of Fairfax","City of Falls Church","Clifton","Fairfax","Great Falls","Herndon","Lorton","McLean","Reston","Springfield","Tysons","Vienna"];
 const errors = [], warns = [];
 const err = (n, m) => errors.push(n + ": " + m);
 const warn = (n, m) => warns.push(n + ": " + m);

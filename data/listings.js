@@ -327,5 +327,28 @@ window.LISTINGS = [
       "Some ingredients they bring in may be made in the same facility as peanuts or other nuts.",
       "The company said these answers apply to all True Food Kitchen locations."
     ]
+  },
+  {
+    name: "Burtons Grill & Bar (Alexandria)",
+    type: "restaurant",
+    level: "accommodates",
+    area: "Alexandria (Fairfax County)",
+    cuisine: "American",
+    kitchen: "nuts",
+    address: "6452 Old Beulah St, Alexandria, VA 22315",
+    phone: "703-922-1730",
+    website: "https://burtonsgrill.com/locations/va/alexandria/",
+    lastVerified: "2026-12-11",
+    method: "phone",
+    staffSaid: [
+      "Walnuts and almonds are kept in the restaurant.",
+      "The restaurant is peanut free.",
+      "Some specials use nuts, for example a salmon dish with an almond Romesco sauce, which can be ordered without the sauce.",
+      "Guests are asked about allergies at the door.",
+      "For allergy orders, the proper dishes and utensils are used and gloves are changed to avoid cross contamination.",
+      "The server helps guests choose what to order.",
+      "The manager described the restaurant as allergy specialists."
+    ],
+    notCovered: "Other tree nuts and packaged ingredients were not discussed."
   }
 ];
