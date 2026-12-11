@@ -182,40 +182,16 @@ function replaceBlock(html, name, content, file) {
   return html.replace(re, (m, a, b) => a + "\n      " + content + "\n      " + b);
 }
 
-// Birthday cake notes for nut-free-birthday-cakes-fairfax.html only.
-// These come from each bakery's OWN website, not from what staff shared with Jan, so they are kept apart from data/listings.js.
-// They are added inside each bakery card when the page is built, so running build.js keeps them.
-const CAKE_INFO = {
-  "Out of the Bubble Bakery": { status: "yes", src: "https://obubblebakery.com/" },
-  "Bakeshop (Falls Church)": { status: "yes", src: "https://www.bakeshopva.com/cake-request-falls-church" },
-  "Bakeshop (Vienna)": { status: "yes", src: "https://www.bakeshopva.com/georgetown-order-request" },
-  "Fairfax Bakery": { status: "notlisted", src: "https://fairfaxbakery.com/order-online/" },
-  "Great Harvest Bread Co": { status: "notlisted", src: "https://darngoodbread.com/" },
-  "Manjares Bakery": { status: "nowebsite" },
-  "Nothing Bundt Cakes (Fair Lakes)": { status: "yes", src: "https://www.nothingbundtcakes.com/find-a-bakery/va/fairfax/birthday-cakes-305.html" },
-  "Rosa Bakes": { status: "yes", src: "https://rosabakes.square.site/faq" },
-  "Texas Donut": { status: "notlisted", src: "https://texasdonutsva.com/" }
-};
-function cakeNote(i) {
-  const c = CAKE_INFO[i.name];
-  if (!c) return "";
-  const link = c.src ? '<a href="' + esc(c.src) + '" rel="noopener noreferrer nofollow">their website</a>' : "";
-  const text = c.status === "yes" ? "Yes, per " + link : c.status === "notlisted" ? "Not listed on " + link : "No website to check";
-  return '<p class="cake-note"><strong>Birthday cakes:</strong> ' + text + "</p>";
-}
-function addCakeNotes(cards, level) {
-  const items = R.inLevel(L, level).filter(i => i.type === "bakery");
-  let k = 0;
-  return cards.replace(/<\/article>/g, () => { const i = items[k++]; const n = i ? cakeNote(i) : ""; return n ? n + "</article>" : "</article>"; });
-}
-
+// The birthday cakes page lists only the bakeries whose OWN website offers birthday or custom cakes (checked Dec 11, 2026).
+// Kept apart from data/listings.js, which only holds what staff shared with Jan.
+const CAKE_PAGE_BAKERIES = ["Out of the Bubble Bakery", "Bakeshop (Falls Church)", "Bakeshop (Vienna)", "Nothing Bundt Cakes (Fair Lakes)", "Rosa Bakes"];
 // New pages that show only the bakeries. Each block between its BUILD markers is rewritten from data/listings.js.
-function bakeryCards(level) {
-  const items = R.inLevel(L, level).filter(i => i.type === "bakery");
+function bakeryCards(level, cakes) {
+  const items = R.inLevel(L, level).filter(i => i.type === "bakery" && (!cakes || CAKE_PAGE_BAKERIES.includes(i.name)));
   return items.map(i => R.card(i, { today: today, fixed: true })).join("\n        ") || '<p class="empty">None yet.</p>';
 }
 function bakeryPage(prefix, cakes) {
-  const cards = level => cakes ? addCakeNotes(bakeryCards(level), level) : bakeryCards(level);
+  const cards = level => bakeryCards(level, cakes);
   return html => {
     html = replaceBlock(html, prefix + "1", cards("nutfree"), prefix);
     return replaceBlock(html, prefix + "2", cards("accommodates"), prefix);

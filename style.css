@@ -481,7 +481,3 @@ html { scroll-behavior: smooth; }
 .card.brand .brand-products { color: var(--muted); }
 .card.brand .updated { margin: 12px 0 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .card.brand .brand-buy { margin: 0; font-size: 1.05rem; font-weight: 700; }
-
-/* Birthday cake note on nut-free-birthday-cakes-fairfax.html (from the bakery's own website) */
-.cake-note { margin: 14px 0 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 8px; }
-.cake-note .cake-src { color: var(--muted); font-size: .9rem; }
