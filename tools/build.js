@@ -185,23 +185,23 @@ function replaceBlock(html, name, content, file) {
 // Birthday cake notes for nut-free-birthday-cakes-fairfax.html only.
 // These come from each bakery's OWN website, not from what staff shared with Jan, so they are kept apart from data/listings.js.
 // They are added inside each bakery card when the page is built, so running build.js keeps them.
-const CAKE_CHECKED = "Dec 11, 2026";
 const CAKE_INFO = {
-  "Out of the Bubble Bakery": { text: "Yes. Cakes and mini cupcakes are pre-order only. You can pre-order simple cakes online at least 2 business days ahead, and cakes can have a message on them. Custom designed cakes need to be booked 4 to 6 weeks ahead.", src: "https://obubblebakery.com/" },
-  "Bakeshop (Falls Church)": { text: "Yes, they take cake orders. You fill out their online cake request form, and someone calls you to confirm the order and take payment. They ask for at least 24 hours notice. Falls Church cake orders are pick up only. Their cake menu has sizes from 6 inch to 10 inch.", src: "https://www.bakeshopva.com/cake-request-falls-church" },
-  "Bakeshop (Vienna)": { text: "Yes, they take cake orders. You fill out their online cake request form, and someone calls you to confirm the order and take payment. They ask for at least 24 hours notice. Vienna cake orders are pick up only. Their cake menu has sizes from 6 inch to 10 inch.", src: "https://www.bakeshopva.com/georgetown-order-request" },
-  "Fairfax Bakery": { text: "Their website doesn't mention birthday cakes.", src: "https://fairfaxbakery.com/order-online/" },
-  "Great Harvest Bread Co": { text: "Their website doesn't mention birthday cakes.", src: "https://darngoodbread.com/" },
-  "Manjares Bakery": { text: "I couldn't find a website for this bakery, so I couldn't check.", none: true },
-  "Nothing Bundt Cakes (Fair Lakes)": { text: "Yes, their Fair Lakes page lists birthday cakes. You can order online for pick up or delivery. They offer same day pick up or delivery, or you can pre-order up to 30 days ahead. Sizes include Bundt cakes, Bundtlets (personal size), and Bundtinis (mini cakes by the dozen).", src: "https://www.nothingbundtcakes.com/find-a-bakery/va/fairfax/birthday-cakes-305.html" },
-  "Rosa Bakes": { text: "Yes, they make custom cakes. You can order a build your own cake online with a short message on it, or email them for a custom design. They don't take same day orders. Sizes go from 4 inch up to a full sheet cake.", src: "https://rosabakes.square.site/faq" },
-  "Texas Donut": { text: "Their website doesn't mention birthday cakes.", src: "https://texasdonutsva.com/" }
+  "Out of the Bubble Bakery": { status: "yes", src: "https://obubblebakery.com/" },
+  "Bakeshop (Falls Church)": { status: "yes", src: "https://www.bakeshopva.com/cake-request-falls-church" },
+  "Bakeshop (Vienna)": { status: "yes", src: "https://www.bakeshopva.com/georgetown-order-request" },
+  "Fairfax Bakery": { status: "notlisted", src: "https://fairfaxbakery.com/order-online/" },
+  "Great Harvest Bread Co": { status: "notlisted", src: "https://darngoodbread.com/" },
+  "Manjares Bakery": { status: "nowebsite" },
+  "Nothing Bundt Cakes (Fair Lakes)": { status: "yes", src: "https://www.nothingbundtcakes.com/find-a-bakery/va/fairfax/birthday-cakes-305.html" },
+  "Rosa Bakes": { status: "yes", src: "https://rosabakes.square.site/faq" },
+  "Texas Donut": { status: "notlisted", src: "https://texasdonutsva.com/" }
 };
 function cakeNote(i) {
   const c = CAKE_INFO[i.name];
   if (!c) return "";
-  const tail = c.none ? "(Checked " + CAKE_CHECKED + ")" : '(From <a href="' + esc(c.src) + '" rel="noopener noreferrer nofollow">their website</a>, checked ' + CAKE_CHECKED + ")";
-  return '<p class="cake-note"><strong>Birthday cakes:</strong> ' + esc(c.text) + ' <span class="cake-src">' + tail + "</span></p>";
+  const link = c.src ? '<a href="' + esc(c.src) + '" rel="noopener noreferrer nofollow">their website</a>' : "";
+  const text = c.status === "yes" ? "Yes, per " + link : c.status === "notlisted" ? "Not listed on " + link : "No website to check";
+  return '<p class="cake-note"><strong>Birthday cakes:</strong> ' + text + "</p>";
 }
 function addCakeNotes(cards, level) {
   const items = R.inLevel(L, level).filter(i => i.type === "bakery");
