@@ -329,10 +329,10 @@ window.LISTINGS = [
     ]
   },
   {
-    name: "Burtons Grill & Bar (Kingstowne)",
+    name: "Burtons Grill & Bar (Alexandria)",
     type: "restaurant",
     level: "accommodates",
-    area: "Kingstowne",
+    area: "Alexandria (Fairfax County)",
     cuisine: "American",
     kitchen: "nuts",
     address: "6452 Old Beulah St, Alexandria, VA 22315",
