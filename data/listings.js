@@ -365,10 +365,10 @@ window.LISTINGS = [
     method: "email",
     staffSaid: [
       "The bakery has nuts in the kitchen and is not a nut free facility.",
-      "The bakery describes itself as an allergy conscious bakery, not a dedicated nut free facility.",
-      "The bakery said it regularly handles many kinds of food allergies and takes extensive steps to lower the chance of cross contact.",
-      "Because the kitchen is shared, the bakery cannot promise a completely allergen free environment.",
-      "Customers are asked to share their specific allergies when they place an order, so the team can take the right steps."
+      "Staff described it as an allergy conscious bakery, not a dedicated nut free facility.",
+      "Many kinds of food allergies are handled regularly, with extensive steps to lower the chance of cross contact.",
+      "The kitchen is shared, so a completely allergen free environment cannot be promised.",
+      "Customers are asked to share their specific allergies when ordering, so the team can take the right steps."
     ],
     notCovered: "Which nuts are used was not discussed."
   }
