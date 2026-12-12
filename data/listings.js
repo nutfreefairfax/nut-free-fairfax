@@ -364,8 +364,7 @@ window.LISTINGS = [
     lastVerified: "2026-12-12",
     method: "email",
     staffSaid: [
-      "The bakery has nuts in the kitchen and is not a nut free facility.",
-      "It is an allergy conscious bakery, not a dedicated nut free facility.",
+      "An allergy conscious bakery with nuts in the kitchen. Not a nut free facility.",
       "Many kinds of food allergies are handled regularly, with extensive steps to lower the chance of cross contact.",
       "The kitchen is shared, so a completely allergen free environment cannot be promised.",
       "Customers are asked to share their specific allergies when ordering, so the team can take the right steps."
