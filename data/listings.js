@@ -350,5 +350,26 @@ window.LISTINGS = [
       "The manager described the restaurant as allergy specialists."
     ],
     notCovered: "Other tree nuts and packaged ingredients were not discussed."
+  },
+  {
+    name: "Fluffy Thoughts Cakes",
+    type: "bakery",
+    level: "accommodates",
+    area: "McLean",
+    cuisine: "Custom cake bakery",
+    kitchen: "nuts",
+    address: "6257 Old Dominion Dr, Suite B, McLean, VA 22101",
+    phone: "703-942-5538",
+    website: "https://fluffythoughts.com",
+    lastVerified: "2026-12-12",
+    method: "email",
+    staffSaid: [
+      "The bakery has nuts in the kitchen and is not a nut free facility.",
+      "The bakery describes itself as an allergy conscious bakery, not a dedicated nut free facility.",
+      "The bakery said it regularly handles many kinds of food allergies and takes extensive steps to lower the chance of cross contact.",
+      "Because the kitchen is shared, the bakery cannot promise a completely allergen free environment.",
+      "Customers are asked to share their specific allergies when they place an order, so the team can take the right steps."
+    ],
+    notCovered: "Which nuts are used was not discussed."
   }
 ];

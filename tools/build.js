@@ -182,9 +182,9 @@ function replaceBlock(html, name, content, file) {
   return html.replace(re, (m, a, b) => a + "\n      " + content + "\n      " + b);
 }
 
-// The birthday cakes page lists only the bakeries whose OWN website offers birthday or custom cakes (checked Dec 11, 2026).
+// The birthday cakes page lists only the bakeries whose OWN website offers birthday or custom cakes (checked Dec 11, 2026; Fluffy Thoughts Cakes checked Dec 12, 2026).
 // Kept apart from data/listings.js, which only holds what staff shared with Jan.
-const CAKE_PAGE_BAKERIES = ["Out of the Bubble Bakery", "Bakeshop (Falls Church)", "Bakeshop (Vienna)", "Nothing Bundt Cakes (Fair Lakes)", "Rosa Bakes"];
+const CAKE_PAGE_BAKERIES = ["Out of the Bubble Bakery", "Bakeshop (Falls Church)", "Bakeshop (Vienna)", "Nothing Bundt Cakes (Fair Lakes)", "Rosa Bakes", "Fluffy Thoughts Cakes"];
 // New pages that show only the bakeries. Each block between its BUILD markers is rewritten from data/listings.js.
 function bakeryCards(level, cakes) {
   const items = R.inLevel(L, level).filter(i => i.type === "bakery" && (!cakes || CAKE_PAGE_BAKERIES.includes(i.name)));
