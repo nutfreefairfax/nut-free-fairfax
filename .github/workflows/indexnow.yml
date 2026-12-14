@@ -1,0 +1,76 @@
+name: IndexNow ping
+
+# Tells Bing (and other IndexNow search engines) which pages changed,
+# every time something is pushed to main. Run it by hand from the
+# Actions tab to send every page in sitemap.xml.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'sitemap.xml'
+  workflow_dispatch:
+
+env:
+  SITE: https://nutfreefairfax.com
+  INDEXNOW_KEY: 949b80d2b1a9683cd2f33717a6bca233
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build the list of page URLs
+        id: urls
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            grep -o '<loc>[^<]*</loc>' sitemap.xml | sed -e 's#<loc>##' -e 's#</loc>##' > urls.txt
+          else
+            BEFORE="${{ github.event.before }}"
+            if git cat-file -e "$BEFORE" 2>/dev/null; then
+              git diff --name-only "$BEFORE" "${{ github.sha }}" > changed.txt
+            else
+              git diff --name-only HEAD~1 HEAD > changed.txt
+            fi
+            # Only real pages: .html files outside .github and tools
+            grep -E '\.html$' changed.txt | grep -vE '^(\.github|tools)/' | while read -r f; do
+              case "$f" in
+                index.html) echo "$SITE/" ;;
+                */index.html) echo "$SITE/${f%index.html}" ;;
+                *) echo "$SITE/$f" ;;
+              esac
+            done > urls.txt
+          fi
+          sort -u urls.txt -o urls.txt
+          echo "Pages to send:"; cat urls.txt
+          echo "count=$(wc -l < urls.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for the site to finish publishing
+        if: steps.urls.outputs.count != '0'
+        run: |
+          # Give GitHub Pages time to deploy, then make sure the key file is live
+          sleep 90
+          for i in $(seq 1 20); do
+            if curl -fsS "$SITE/$INDEXNOW_KEY.txt" | grep -q "$INDEXNOW_KEY"; then
+              echo "Key file is live"; exit 0
+            fi
+            echo "Key file not live yet, waiting..."; sleep 30
+          done
+          echo "Key file never went live"; exit 1
+
+      - name: Send to IndexNow
+        if: steps.urls.outputs.count != '0'
+        run: |
+          LIST=$(jq -R . urls.txt | jq -s .)
+          BODY=$(jq -n --arg host "nutfreefairfax.com" --arg key "$INDEXNOW_KEY" \
+            --arg loc "$SITE/$INDEXNOW_KEY.txt" --argjson urls "$LIST" \
+            '{host:$host, key:$key, keyLocation:$loc, urlList:$urls}')
+          CODE=$(curl -sS -o resp.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' -d "$BODY")
+          echo "IndexNow answered: $CODE"; cat resp.txt || true
+          # 200 = OK, 202 = received and key check pending
+          [ "$CODE" = "200" ] || [ "$CODE" = "202" ]
