@@ -580,3 +580,20 @@ html { scroll-behavior: smooth; }
   .nav-links { width: 100%; justify-content: space-between; }
 }
 @media (max-width: 900px) { .hero { padding: 0 0 56px; min-height: 0; } }
+/* Close the seam between text and photo: photo starts a bit under the text column and fades into a linen color matched to the photo */
+@media (min-width: 901px) {
+  .hero { background-color: #e2d8cc; }
+  .hero-media { width: calc(50vw + 40px); }
+  .hero-media img {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0,0,0,.6) 70px, #000 150px);
+            mask-image: linear-gradient(90deg, transparent 0, rgba(0,0,0,.6) 70px, #000 150px);
+  }
+}
+@media (min-width: 901px) {
+  .hero-media { width: 50vw; }
+  .hero-text, .hero .lead { max-width: 440px; }
+  .hero-media img {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0,0,0,.7) 50px, #000 110px);
+            mask-image: linear-gradient(90deg, transparent 0, rgba(0,0,0,.7) 50px, #000 110px);
+  }
+}
