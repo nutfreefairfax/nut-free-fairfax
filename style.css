@@ -597,3 +597,20 @@ html { scroll-behavior: smooth; }
             mask-image: linear-gradient(90deg, transparent 0, rgba(0,0,0,.7) 50px, #000 110px);
   }
 }
+
+/* Shorter hero, closer to JC's mockup framing (Dec 14) */
+@media (min-width: 901px) {
+  .hero { padding: 44px 0 48px; min-height: 0; }
+  .hero-text, .hero .lead { max-width: 540px; }
+  .hero h1 { font-size: clamp(2rem, 2.9vw, 2.6rem); line-height: 1.1; margin-bottom: 14px; }
+  .hero .eyebrow { margin-bottom: 12px; }
+  .hero .lead { font-size: .95rem; line-height: 1.6; margin-bottom: 10px; }
+  .hero .closer { font-size: 1.05rem; margin-bottom: 18px; }
+  .hero .btn { padding: 12px 22px; font-size: .95rem; }
+  .hero-media { width: calc(50vw - 100px); }
+  .hero-media img { object-position: 35% 50%; }
+}
+@media (max-width: 900px) {
+  .hero-media { height: auto; aspect-ratio: 16 / 9; max-height: 260px; }
+  .hero-media img { object-position: center 45%; }
+}
