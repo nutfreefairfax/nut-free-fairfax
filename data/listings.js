@@ -386,6 +386,6 @@ window.LISTINGS = [
     staffSaid: [
       "No peanuts or tree nuts are used, and the kitchen is nut free except for coconut, which goes on one cookie as a shaved topping from its own container."
     ],
-    notCovered: "The oat milk ice cream was not discussed. Their website says it is made in a facility that also processes peanuts and tree nuts."
+    notCovered: "This location does not serve ice cream. Whether any nuts are stored on site was not discussed."
   }
 ];
