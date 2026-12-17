@@ -369,5 +369,23 @@ window.LISTINGS = [
       "The kitchen is shared, so a completely allergen free environment cannot be promised."
     ],
     notCovered: "Which nuts are used was not discussed."
+  },
+  {
+    // TAB SWITCH: this card is set for the first tab (Business confirmed nut free).
+    // To move it to Accommodates instead, add  level: "accommodates",  and delete the kitchen line, then run node tools/build.js.
+    name: "MidnighTreats",
+    type: "bakery",
+    area: "Reston",
+    cuisine: "Vegan cookies",
+    kitchen: "dedicated",
+    address: "1826 Discovery St, Reston, VA 20190 (Reston Town Center)",
+    phone: "703-956-9517",
+    website: "https://www.midnightreats.com",
+    lastVerified: "2026-12-16",
+    method: "phone",
+    staffSaid: [
+      "No peanuts or tree nuts are used, and the kitchen is nut free except for coconut, which goes on one cookie as a shaved topping from its own container."
+    ],
+    notCovered: "This location does not serve ice cream."
   }
 ];
