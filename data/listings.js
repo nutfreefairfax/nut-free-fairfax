@@ -218,7 +218,7 @@ window.LISTINGS = [
     method: "phone",
     staffSaid: [
       "The shop uses peanuts on some donuts.",
-      "When asked about other nuts, staff said it is just peanuts on the donut.",
+      "When asked about other nuts, it is just peanuts on the donut.",
       "Donuts with peanuts are packaged separately.",
       "Staff use different gloves each time they handle the peanut donuts.",
       "Everything for the peanut donuts is kept separate, including utensils."
