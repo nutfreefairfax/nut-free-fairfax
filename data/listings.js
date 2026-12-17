@@ -38,8 +38,7 @@ window.LISTINGS = [
     lastVerified: "2026-11-24",
     method: "phone",
     staffSaid: [
-      "The bakery uses walnuts and pistachios.",
-      "The bakery does not use peanuts.",
+      "Walnuts and pistachios are used, and no peanuts.",
       "Allergy orders are prepared separately, and ingredient sources are checked before they are added.",
       "The bakery estimates that about 90% of products contain no nuts."
     ],
@@ -59,7 +58,7 @@ window.LISTINGS = [
     staffSaid: [
       "Nuts are kept in the storage room, and everything has its own compartment.",
       "There are no peanuts or tree nuts in the kitchen."
-    ],
+    ]
   },
   {
     name: "Rosa Bakes",
@@ -97,7 +96,6 @@ window.LISTINGS = [
     staffSaid: [
       "The bakery does not currently use or store peanuts, but peanut flavored cakes are sometimes offered for a short time.",
       "Peanut flavored cakes are labeled, and the bakery tries to package them separately.",
-      "The kitchen is not completely nut free.",
       "Some ingredients are labeled as processed in a facility that may have nuts.",
       "People eat lunch inside the facility, so nuts may be present.",
       "Cakes are baked one batch at a time, and equipment and pans are cleaned and sanitized between batches.",
@@ -137,11 +135,11 @@ window.LISTINGS = [
     lastVerified: "2026-12-03",
     method: "phone",
     staffSaid: [
-      "The cafe uses hazelnuts in its Nutella croissants.",
-      "Hazelnuts are the only nuts used, and there are no peanuts.",
+      "Hazelnuts are used in the Nutella croissants, and there are no peanuts.",
       "The kitchen is shared.",
-      "Equipment is cleaned for allergy requests, and precautions are used for nut allergies, such as almonds or walnuts."
-    ]
+      "Equipment is cleaned for allergy requests."
+    ],
+    notCovered: "Whether other tree nuts are used was not clear."
   },
   {
     name: "Chima Steakhouse",
@@ -217,8 +215,7 @@ window.LISTINGS = [
     lastVerified: "2026-12-07",
     method: "phone",
     staffSaid: [
-      "The shop uses peanuts on some donuts.",
-      "When asked about other nuts, it is just peanuts on the donut.",
+      "Some donuts have peanuts, and peanuts are the only nuts used.",
       "Donuts with peanuts are packaged separately.",
       "Staff use different gloves each time they handle the peanut donuts.",
       "Everything for the peanut donuts is kept separate, including utensils."
@@ -299,7 +296,6 @@ window.LISTINGS = [
     staffSaid: [
       "Peanuts are not currently used or stored.",
       "Tree nuts are used and stored: almonds and almond butter, pistachios and walnuts.",
-      "It is not a nut free kitchen.",
       "For an allergy order, the server marks it on the ticket, and the cook notes it and uses separate tools and cutting boards.",
       "The chef checks the dish, and a manager takes it to the table.",
       "Some ingredients they bring in may be made in the same facility as peanuts or other nuts.",
@@ -321,7 +317,6 @@ window.LISTINGS = [
     staffSaid: [
       "Peanuts are not currently used or stored.",
       "Tree nuts are used and stored: almonds and almond butter, pistachios and walnuts.",
-      "It is not a nut free kitchen.",
       "For an allergy order, the server marks it on the ticket, and the cook notes it and uses separate tools and cutting boards.",
       "The chef checks the dish, and a manager takes it to the table.",
       "Some ingredients they bring in may be made in the same facility as peanuts or other nuts.",
@@ -364,7 +359,6 @@ window.LISTINGS = [
     lastVerified: "2026-12-12",
     method: "email",
     staffSaid: [
-      "An allergy conscious bakery with nuts in the kitchen.",
       "Many kinds of food allergies are handled regularly, with extensive steps to lower the chance of cross contact.",
       "The kitchen is shared, so a completely allergen free environment cannot be promised."
     ],
@@ -384,8 +378,7 @@ window.LISTINGS = [
     lastVerified: "2026-12-16",
     method: "phone",
     staffSaid: [
-      "No peanuts or tree nuts are used, and the kitchen is nut free except for coconut, which goes on one cookie as a shaved topping from its own container."
-    ],
-    notCovered: "This location does not serve ice cream."
+      "No peanuts or tree nuts are used, and the kitchen is nut free except for coconut, which goes on one cookie as a shaved topping from its own container. This location does not serve ice cream."
+    ]
   }
 ];
