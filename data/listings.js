@@ -218,7 +218,7 @@ window.LISTINGS = [
     method: "phone",
     staffSaid: [
       "The shop uses peanuts on some donuts.",
-      "When asked about other nuts, staff said it is just peanuts on the donut.",
+      "When asked about other nuts, it is just peanuts on the donut.",
       "Donuts with peanuts are packaged separately.",
       "Staff use different gloves each time they handle the peanut donuts.",
       "Everything for the peanut donuts is kept separate, including utensils."
@@ -237,10 +237,10 @@ window.LISTINGS = [
     lastVerified: "2026-12-07",
     method: "phone",
     staffSaid: [
-      "The bakery uses peanuts, pecans and pistachios. Staff said those are the only nuts they have.",
-      "Staff said there is always a small chance of cross contact, but they try not to mix nut items with anything else.",
+      "The bakery uses peanuts, pecans and pistachios, and those are the only nuts they have.",
+      "There is always a small chance of cross contact, but they try not to mix nut items with anything else.",
       "Everything with nuts is labeled.",
-      "Staff said all three Bakeshop locations carry the same items."
+      "All three Bakeshop locations carry the same items."
     ]
   },
   {
@@ -256,10 +256,10 @@ window.LISTINGS = [
     lastVerified: "2026-12-07",
     method: "phone",
     staffSaid: [
-      "The bakery uses peanuts, pecans and pistachios. Staff said those are the only nuts they have.",
-      "Staff said there is always a small chance of cross contact, but they try not to mix nut items with anything else.",
+      "The bakery uses peanuts, pecans and pistachios, and those are the only nuts they have.",
+      "There is always a small chance of cross contact, but they try not to mix nut items with anything else.",
       "Everything with nuts is labeled.",
-      "Staff said all three Bakeshop locations carry the same items."
+      "All three Bakeshop locations carry the same items."
     ]
   },
   {
