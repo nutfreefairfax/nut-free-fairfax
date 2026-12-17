@@ -135,10 +135,11 @@ window.LISTINGS = [
     lastVerified: "2026-12-03",
     method: "phone",
     staffSaid: [
-      "Hazelnuts, in the Nutella croissants, are the only nuts used. There are no peanuts.",
+      "Hazelnuts are used in the Nutella croissants, and there are no peanuts.",
       "The kitchen is shared.",
-      "Equipment is cleaned for allergy requests, and precautions are used for nut allergies, such as almonds or walnuts."
-    ]
+      "Equipment is cleaned for allergy requests."
+    ],
+    notCovered: "Whether other tree nuts are used was not clear."
   },
   {
     name: "Chima Steakhouse",
