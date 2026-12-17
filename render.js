@@ -12,10 +12,9 @@
     nutfree:
       "Businesses that confirmed their kitchens are peanut and tree nut free. This information comes from the business and was not independently inspected.",
     accommodates:
-      "These places are not nut free, and nuts may be used in their kitchens or pose a risk of cross-contact. " +
-      "They’ve shared how they handle food allergy requests, which I’ve included to help you make informed choices. " +
-      "Please remember that practices can vary, and no allergen-free meal is guaranteed. " +
-      "Always call ahead, discuss your specific allergy with the staff, and decide if you’re comfortable dining there."
+      "These places are not nut free. Nuts may be used in their kitchens, and cross contact is possible. " +
+      "Each place shared how it handles allergy orders, so you can decide if you’re comfortable. " +
+      "Practices can change, so always call ahead and talk about your specific allergy."
   };
 
   var KITCHEN = {
@@ -67,11 +66,12 @@
       : "";
   }
 
-  // The standard Important line. The same wording on both tabs. Only the optional notCovered sentence changes per place.
+  // The standard Important line. The heading above the list already says "What the staff shared", so this line does not repeat it.
+  // Accommodates cards already have the "Call before you go" warning line, so only first tab cards add the contact sentence.
   function importantText(item) {
     var noun = item.type === "restaurant" ? "restaurant" : "bakery";
-    var contact = "Contact the " + noun + " directly to confirm its current practices.";
-    return "This is what staff shared, not an inspection. " + (item.notCovered ? item.notCovered + " " : "") + contact;
+    var contact = levelOf(item) === "accommodates" ? "" : " Contact the " + noun + " directly to confirm its current practices.";
+    return "This is not an inspection." + (item.notCovered ? " " + item.notCovered : "") + contact;
   }
 
   function methodText(m) {

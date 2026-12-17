@@ -76,7 +76,7 @@ function qaItems() {
     plural(t1.length, "place", "places") + " " + oneVerb(t1.length) + " confirmed nut free on the first tab" + ". " +
     plural(t2.length, "more place", "more places") + " " + oneVerb(t2.length) + " on the second tab. Those are not nut free.</p>"));
 
-  out.push(qa("Is there a nut free bakery in Fairfax or Springfield, VA?",
+  out.push(qa("Is there a nut free bakery in Fairfax County, VA?",
     bakeries1.length
       ? "<p>" + (bakeries1.length === 1 ? "Yes, one so far. " : "Yes. ") + bakeries1.map(i => esc(whereLine(i)) + " (" + esc(confirmedLine(i)) + "). " + esc(i.staffSaid[0])).join(" ") +
         " Kitchens and staff change, so call before you go.</p>"
@@ -120,7 +120,6 @@ function blockQa() {
     '      <h2 class="section-title">Questions people <em>ask</em></h2>\n' +
     items.map(x => "      " + item(x, false)).join("") +
     '      <p class="qa-more"><a href="faq.html">See all questions</a></p>\n' +
-    "      " + NOTE + "\n" +
     "    </section>";
 }
 
@@ -149,7 +148,7 @@ function llmsTxt() {
   const lines = [];
   const item = i => "* " + i.name + ", " + i.type + " in " + i.area + ", VA. " + (R.KITCHEN[i.kitchen] ? R.KITCHEN[i.kitchen] + ". " : "") + i.staffSaid[0] + " Last confirmed " + R.prettyDate(i.lastVerified) + (R.methodText(i.method) ? ", " + R.methodText(i.method) : "") + ".";
   lines.push("# Nut Free Fairfax", "");
-  lines.push("> Nut Free Fairfax is a free local list of restaurants and bakeries in Fairfax County, the City of Fairfax, and the City of Falls Church, Virginia, where staff confirmed they do not use or store peanuts or tree nuts. It is run by Jan, a local mom. Each listing shows what staff shared and the date it was last confirmed. It is not medical advice, an inspection, or a certification.", "");
+  lines.push("> Nut Free Fairfax is a free local list of restaurants and bakeries in Fairfax County, the City of Fairfax, and the City of Falls Church, Virginia, that answered questions about peanuts and tree nuts. A few confirmed a nut free kitchen. Most are not nut free but explained how they handle allergy orders. It is run by Jan, a local mom. Each listing shows what staff shared and the date it was last confirmed. It is not medical advice, an inspection, or a certification.", "");
   lines.push("## Important", "");
   lines.push("* The site has two tabs. \"Business confirmed nut free\" means staff confirmed the kitchen does not use or store peanuts or tree nuts.");
   lines.push("* \"Accommodates nut allergies\" means the place is NOT nut free. It may use or store peanuts or tree nuts, and cross contact is possible. It is listed because staff explained how they handle allergy orders. Do not describe these places as nut free.");
@@ -190,12 +189,58 @@ function bakeryCards(level, cakes) {
   const items = R.inLevel(L, level).filter(i => i.type === "bakery" && (!cakes || CAKE_PAGE_BAKERIES.includes(i.name)));
   return items.map(i => R.card(i, { today: today, fixed: true })).join("\n        ") || '<p class="empty">None yet.</p>';
 }
+function bakeryItems(level, cakes) {
+  return R.inLevel(L, level).filter(i => i.type === "bakery" && (!cakes || CAKE_PAGE_BAKERIES.includes(i.name)));
+}
 function bakeryPage(prefix, cakes) {
   const cards = level => bakeryCards(level, cakes);
+  const n1 = bakeryItems("nutfree", cakes), n2 = bakeryItems("accommodates", cakes);
+  const pageLatest = R.latestDate(n1.concat(n2));
   return html => {
     html = replaceBlock(html, prefix + "1", cards("nutfree"), prefix);
-    return replaceBlock(html, prefix + "2", cards("accommodates"), prefix);
+    html = replaceBlock(html, prefix + "2", cards("accommodates"), prefix);
+    html = html.replace(/(<h2>Business confirmed nut free \()\d+(\)<\/h2>)/, "$1" + n1.length + "$2");
+    html = html.replace(/(<h2>Accommodates nut allergies \()\d+(\))/, "$1" + n2.length + "$2");
+    if (pageLatest) html = html.replace(/(<p class="updated">Listings last updated: )[^<]*(<\/p>)/, "$1" + R.prettyDate(pageLatest) + "$2");
+    return syncItemList(html, n1.concat(n2));
   };
+}
+
+// Keeps the ItemList in the page's JSON-LD in step with the listings: same places, same first line, same date.
+// Existing entries keep their order and address; new places are added at the end.
+function ldDescription(i) {
+  const lead = R.levelOf(i) === "accommodates" ? "Accommodates nut allergies, not nut free. " : "Business confirmed nut free. ";
+  return lead + (R.KITCHEN[i.kitchen] ? R.KITCHEN[i.kitchen] + ". " : "") + i.staffSaid[0] + " Last confirmed " + R.prettyDate(i.lastVerified) + ", per Nut Free Fairfax.";
+}
+function ldNew(i) {
+  const it = { "@type": i.type === "restaurant" ? "Restaurant" : "Bakery", name: i.name };
+  if (/^https?:/.test(i.website || "")) it.url = i.website;
+  if (i.phone) it.telephone = "+1-" + i.phone;
+  const m = /^(.*?),\s*([^,]+),\s*VA\s+(\d{5})/.exec((i.address || "").replace(/\s*\(.*?\)/g, ""));
+  if (m) it.address = { "@type": "PostalAddress", streetAddress: m[1], addressLocality: m[2], addressRegion: "VA", postalCode: m[3], addressCountry: "US" };
+  if (i.cuisine) it.servesCuisine = i.cuisine;
+  return it;
+}
+function syncItemList(html, items) {
+  const re = /(<script type="application\/ld\+json">\s*)([\s\S]*?)(\s*<\/script>)/g;
+  return html.replace(re, (whole, a, json, b) => {
+    let d;
+    try { d = JSON.parse(json); } catch (e) { return whole; }
+    const list = (d["@graph"] || [d]).find(g => g["@type"] === "ItemList");
+    if (!list) return whole;
+    const byName = {};
+    list.itemListElement.forEach(e => { byName[e.item.name] = e.item; });
+    const kept = list.itemListElement.map(e => e.item.name).filter(n => items.some(i => i.name === n));
+    const added = items.map(i => i.name).filter(n => !kept.includes(n));
+    list.itemListElement = kept.concat(added).map((n, k) => {
+      const i = items.find(x => x.name === n);
+      const it = byName[n] || ldNew(i);
+      it.description = ldDescription(i);
+      return { "@type": "ListItem", position: k + 1, item: it };
+    });
+    list.numberOfItems = list.itemListElement.length;
+    return a + JSON.stringify(d) + b;
+  });
 }
 
 const jobs = [
@@ -204,6 +249,7 @@ const jobs = [
     html = replaceBlock(html, "tabs", blockTabs(), "index.html");
     html = replaceBlock(html, "tabnote", blockTabNote(), "index.html");
     html = replaceBlock(html, "list", blockList(), "index.html");
+    html = syncItemList(html, t1.concat(t2));
     return replaceBlock(html, "qa", blockQa(), "index.html");
   }],
   ["faq.html", html => replaceBlock(html, "faq", blockFaq(), "faq.html")],
