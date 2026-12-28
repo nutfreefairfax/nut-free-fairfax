@@ -27,26 +27,28 @@ window.LISTINGS = [
       "No peanuts or tree nuts are used or stored on the premises, and the kitchen is nut free."
     ]
   },
-  {
-    name: "Fairfax Bakery",
-    type: "bakery",
-    level: "accommodates",
-    area: "Fairfax",
-    cuisine: "Turkish bakery",
-    kitchen: "nuts",
-    address: "11211 Lee Hwy J, Fairfax, VA 22030",
-    phone: "703-277-9999",
-    website: "https://fairfaxbakery.com",
-    lastVerified: "2026-11-24",
-    method: "phone",
-    staffSaid: [
-      "The bakery uses walnuts and pistachios.",
-      "The bakery does not use peanuts.",
-      "Allergy orders are prepared separately, and ingredient sources are checked before they are added.",
-      "The bakery estimates that about 90% of products contain no nuts."
-    ],
-    notCovered: "Other tree nuts were not discussed."
-  },
+  // HIDDEN Dec 28 2026 until Jan calls about the exact items. Their menu shows Nutella croissants and nut muffins, beyond the walnuts and pistachios staff named.
+  // To show it again, update the lines, remove the // at the start of each line, then run node tools/build.js.
+  // {
+  //   name: "Fairfax Bakery",
+  //   type: "bakery",
+  //   level: "accommodates",
+  //   area: "Fairfax",
+  //   cuisine: "Turkish bakery",
+  //   kitchen: "nuts",
+  //   address: "11211 Lee Hwy J, Fairfax, VA 22030",
+  //   phone: "703-277-9999",
+  //   website: "https://fairfaxbakery.com",
+  //   lastVerified: "2026-11-24",
+  //   method: "phone",
+  //   staffSaid: [
+  //     "The bakery uses walnuts and pistachios.",
+  //     "The bakery does not use peanuts.",
+  //     "Allergy orders are prepared separately, and ingredient sources are checked before they are added.",
+  //     "The bakery estimates that about 90% of products contain no nuts."
+  //   ],
+  //   notCovered: "Other tree nuts were not discussed."
+  // },
   {
     name: "Manjares Bakery",
     type: "bakery",
@@ -106,7 +108,10 @@ window.LISTINGS = [
       "Items with nuts are baked last in the day, after gluten free items.",
       "Bundtini boxes are not packed fully separately, but a flavor map and small tabs mark gluten free and peanut items."
     ],
-    notCovered: "Which tree nut flavors are offered was not discussed."
+    notCovered: "Which tree nut flavors are offered was not discussed.",
+    websiteSays: [
+      "Their allergen page says the cakes may contain traces of tree nuts and peanuts."
+    ]
   },
   // HIDDEN Dec 28 2026: Jan is calling Ciao Osteria first. Their online menu lists walnuts in three salads, but staff said pine nuts only.
   // To show it again after the call, update the lines below and remove the // at the start of each line, then run node tools/build.js.
@@ -132,25 +137,27 @@ window.LISTINGS = [
   //     "The menu also lists pesto on the Calamari and the Gnocchi Tricolore, without saying what is in the pesto."
   //   ]
   // },
-  {
-    name: "Cafe Kindred",
-    type: "restaurant",
-    level: "accommodates",
-    area: "City of Falls Church",
-    cuisine: "Cafe",
-    kitchen: "nuts",
-    address: "450 N Washington St, Suite F, Falls Church, VA 22046",
-    phone: "571-327-2215",
-    website: "https://www.cafekindred.com",
-    lastVerified: "2026-12-03",
-    method: "phone",
-    staffSaid: [
-      "The cafe uses hazelnuts in its Nutella croissants.",
-      "Hazelnuts are the only nuts used, and there are no peanuts.",
-      "The kitchen is shared.",
-      "Equipment is cleaned for allergy requests, and precautions are used for nut allergies, such as almonds or walnuts."
-    ]
-  },
+  // HIDDEN Dec 28 2026 until Jan calls about the exact items. Their menu shows walnuts, an add nuts option, house granola and pesto, but staff said hazelnut only.
+  // To show it again, update the lines, remove the // at the start of each line, then run node tools/build.js.
+  // {
+  //   name: "Cafe Kindred",
+  //   type: "restaurant",
+  //   level: "accommodates",
+  //   area: "City of Falls Church",
+  //   cuisine: "Cafe",
+  //   kitchen: "nuts",
+  //   address: "450 N Washington St, Suite F, Falls Church, VA 22046",
+  //   phone: "571-327-2215",
+  //   website: "https://www.cafekindred.com",
+  //   lastVerified: "2026-12-03",
+  //   method: "phone",
+  //   staffSaid: [
+  //     "The cafe uses hazelnuts in its Nutella croissants.",
+  //     "Hazelnuts are the only nuts used, and there are no peanuts.",
+  //     "The kitchen is shared.",
+  //     "Equipment is cleaned for allergy requests, and precautions are used for nut allergies, such as almonds or walnuts."
+  //   ]
+  // },
   {
     name: "Chima Steakhouse",
     type: "restaurant",
@@ -236,44 +243,48 @@ window.LISTINGS = [
       "Everything for the peanut donuts is kept separate, including utensils."
     ]
   },
-  {
-    name: "Bakeshop (Falls Church)",
-    type: "bakery",
-    level: "accommodates",
-    area: "City of Falls Church",
-    cuisine: "Cakes and pies",
-    kitchen: "nuts",
-    address: "100 E Fairfax St, Falls Church, VA 22046",
-    phone: "703-533-0002",
-    website: "https://www.bakeshopva.com",
-    lastVerified: "2026-12-07",
-    method: "phone",
-    staffSaid: [
-      "The bakery uses peanuts, pecans and pistachios, and those are the only nuts they have.",
-      "There is always a small chance of cross contact, but they try not to mix nut items with anything else.",
-      "Everything with nuts is labeled.",
-      "All three Bakeshop locations carry the same items."
-    ]
-  },
-  {
-    name: "Bakeshop (Vienna)",
-    type: "bakery",
-    level: "accommodates",
-    area: "Vienna",
-    cuisine: "Cakes and pies",
-    kitchen: "nuts",
-    address: "421 Maple Ave E, Vienna, VA 22180",
-    phone: "571-407-5503",
-    website: "https://www.bakeshopva.com",
-    lastVerified: "2026-12-07",
-    method: "phone",
-    staffSaid: [
-      "The bakery uses peanuts, pecans and pistachios, and those are the only nuts they have.",
-      "There is always a small chance of cross contact, but they try not to mix nut items with anything else.",
-      "Everything with nuts is labeled.",
-      "All three Bakeshop locations carry the same items."
-    ]
-  },
+  // HIDDEN Dec 28 2026 until Jan calls about the exact items. Their FAQ says they do not recommend ordering with an allergy, and the menu has almond, Nutella and coconut.
+  // To show it again, update the lines, remove the // at the start of each line, then run node tools/build.js.
+  // {
+  //   name: "Bakeshop (Falls Church)",
+  //   type: "bakery",
+  //   level: "accommodates",
+  //   area: "City of Falls Church",
+  //   cuisine: "Cakes and pies",
+  //   kitchen: "nuts",
+  //   address: "100 E Fairfax St, Falls Church, VA 22046",
+  //   phone: "703-533-0002",
+  //   website: "https://www.bakeshopva.com",
+  //   lastVerified: "2026-12-07",
+  //   method: "phone",
+  //   staffSaid: [
+  //     "The bakery uses peanuts, pecans and pistachios, and those are the only nuts they have.",
+  //     "There is always a small chance of cross contact, but they try not to mix nut items with anything else.",
+  //     "Everything with nuts is labeled.",
+  //     "All three Bakeshop locations carry the same items."
+  //   ]
+  // },
+  // HIDDEN Dec 28 2026 until Jan calls about the exact items. Their FAQ says they do not recommend ordering with an allergy, and the menu has almond, Nutella and coconut.
+  // To show it again, update the lines, remove the // at the start of each line, then run node tools/build.js.
+  // {
+  //   name: "Bakeshop (Vienna)",
+  //   type: "bakery",
+  //   level: "accommodates",
+  //   area: "Vienna",
+  //   cuisine: "Cakes and pies",
+  //   kitchen: "nuts",
+  //   address: "421 Maple Ave E, Vienna, VA 22180",
+  //   phone: "571-407-5503",
+  //   website: "https://www.bakeshopva.com",
+  //   lastVerified: "2026-12-07",
+  //   method: "phone",
+  //   staffSaid: [
+  //     "The bakery uses peanuts, pecans and pistachios, and those are the only nuts they have.",
+  //     "There is always a small chance of cross contact, but they try not to mix nut items with anything else.",
+  //     "Everything with nuts is labeled.",
+  //     "All three Bakeshop locations carry the same items."
+  //   ]
+  // },
   {
     name: "Playa Bowls",
     type: "restaurant",
@@ -294,7 +305,11 @@ window.LISTINGS = [
       "For an allergy order, staff clean the blender, wear gloves and use separate utensils.",
       "Toppings with nuts or tree nuts are kept separate from the ones without."
     ],
-    notCovered: "Ingredients outside the smoothie bases, granola and toppings were not discussed."
+    notCovered: "Ingredients outside the smoothie bases, granola and toppings were not discussed.",
+    websiteSays: [
+      "Their nutrition page lists almond milk, cashew milk, almond butter and peanut butter among its products.",
+      "The page says their granola may contain tree nuts."
+    ]
   },
   {
     name: "True Food Kitchen (Fairfax)",
@@ -316,6 +331,10 @@ window.LISTINGS = [
       "The chef checks the dish, and a manager takes it to the table.",
       "Some ingredients they bring in may be made in the same facility as peanuts or other nuts.",
       "The company said these answers apply to all True Food Kitchen locations."
+    ],
+    websiteSays: [
+      "Their September 2026 allergen guide also lists coconut as a tree nut, in the Plant Based Double Cheeseburger.",
+      "The guide gives each dish a cross contact line, which can list peanuts and tree nuts."
     ]
   },
   {
@@ -333,13 +352,17 @@ window.LISTINGS = [
     staffSaid: [
       "Walnuts and almonds are kept in the restaurant.",
       "The restaurant is peanut free.",
-      "Some specials use nuts, for example a salmon dish with an almond Romesco sauce, which can be ordered without the sauce.",
+      "A salmon dish comes with an almond Romesco sauce, which can be ordered without the sauce.",
       "Guests are asked about allergies at the door.",
       "For allergy orders, the proper dishes and utensils are used and gloves are changed to avoid cross contamination.",
       "The server helps guests choose what to order.",
       "The manager described the restaurant as allergy specialists."
     ],
-    notCovered: "Other tree nuts and packaged ingredients were not discussed."
+    notCovered: "Other tree nuts and packaged ingredients were not discussed.",
+    websiteSays: [
+      "Their all day menu lists toasted almonds on the General Tso Bowl and candied walnuts on the Harvest Bowl and the Roasted Beet Tower.",
+      "The menu also lists pesto on the Bread Service and the Mediterranean Chicken Risotto, without saying what is in the pesto."
+    ]
   },
   {
     name: "Fluffy Thoughts Cakes",
@@ -358,16 +381,19 @@ window.LISTINGS = [
       "Many kinds of food allergies are handled regularly, with extensive steps to lower the chance of cross contact.",
       "The kitchen is shared, so a completely allergen free environment cannot be promised."
     ],
-    notCovered: "Which nuts are used was not discussed."
+    notCovered: "Which nuts are used was not discussed.",
+    websiteSays: [
+      "Their flavors page lists NUTorious PBG, which has peanut butter buttercream.",
+      "The Biscoff Bliss flavor uses cookie butter, and the page does not list its ingredients."
+    ]
   },
   {
-    // TAB SWITCH: this card is set for the first tab (Business confirmed nut free).
-    // To move it to Accommodates instead, add  level: "accommodates",  and delete the kitchen line, then run node tools/build.js.
+    // Moved to Accommodates Dec 28 2026: the kitchen has no peanuts or tree nuts except coconut, but their FAQ says some ingredients and the gelato come from facilities that handle nuts.
     name: "MidnighTreats",
     type: "bakery",
+    level: "accommodates",
     area: "Reston",
     cuisine: "Vegan cookies",
-    kitchen: "dedicated",
     address: "1826 Discovery St, Reston, VA 20190 (Reston Town Center)",
     phone: "703-956-9517",
     website: "https://www.midnightreats.com",
