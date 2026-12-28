@@ -108,28 +108,30 @@ window.LISTINGS = [
     ],
     notCovered: "Which tree nut flavors are offered was not discussed."
   },
-  {
-    name: "Ciao Osteria",
-    type: "restaurant",
-    level: "accommodates",
-    area: "Centreville",
-    cuisine: "Italian",
-    kitchen: "nuts",
-    address: "14115 St Germain Dr, Centreville, VA 20121",
-    phone: "703-543-8955",
-    website: "https://www.ciao-osteria.com",
-    lastVerified: "2026-12-01",
-    method: "phone",
-    staffSaid: [
-      "The restaurant uses pine nuts, and no peanuts or other tree nuts.",
-      "Pine nuts are kept in the building, away from the food.",
-      "Separate tools or surfaces are used for allergy orders when needed."
-    ],
-    websiteSays: [
-      "Their online menu lists walnuts in three salads: Insalata Osteria, A Kale Salad and Insalata Pazza.",
-      "The menu also lists pesto on the Calamari and the Gnocchi Tricolore, without saying what is in the pesto."
-    ]
-  },
+  // HIDDEN Dec 28 2026: Jan is calling Ciao Osteria first. Their online menu lists walnuts in three salads, but staff said pine nuts only.
+  // To show it again after the call, update the lines below and remove the // at the start of each line, then run node tools/build.js.
+  // {
+  //   name: "Ciao Osteria",
+  //   type: "restaurant",
+  //   level: "accommodates",
+  //   area: "Centreville",
+  //   cuisine: "Italian",
+  //   kitchen: "nuts",
+  //   address: "14115 St Germain Dr, Centreville, VA 20121",
+  //   phone: "703-543-8955",
+  //   website: "https://www.ciao-osteria.com",
+  //   lastVerified: "2026-12-01",
+  //   method: "phone",
+  //   staffSaid: [
+  //     "The restaurant uses pine nuts, and no peanuts or other tree nuts.",
+  //     "Pine nuts are kept in the building, away from the food.",
+  //     "Separate tools or surfaces are used for allergy orders when needed."
+  //   ],
+  //   websiteSays: [
+  //     "Their online menu lists walnuts in three salads: Insalata Osteria, A Kale Salad and Insalata Pazza.",
+  //     "The menu also lists pesto on the Calamari and the Gnocchi Tricolore, without saying what is in the pesto."
+  //   ]
+  // },
   {
     name: "Cafe Kindred",
     type: "restaurant",
