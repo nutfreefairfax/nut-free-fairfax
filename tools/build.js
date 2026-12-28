@@ -78,7 +78,7 @@ function qaItems() {
 
   out.push(qa("Is there a nut free bakery in Fairfax or Springfield, VA?",
     bakeries1.length
-      ? "<p>" + (bakeries1.length === 1 ? "Yes, one so far. " : "Yes. ") + bakeries1.map(i => esc(whereLine(i)) + " (" + esc(confirmedLine(i)) + "). " + esc(i.staffSaid[0])).join(" ") +
+      ? "<p>" + (bakeries1.length === 1 ? "Yes, one so far. " : "Yes. ") + bakeries1.map(i => esc(whereLine(i)) + " (" + esc(confirmedLine(i)) + "). " + esc(R.summaryText(i))).join(" ") +
         " Kitchens and staff change, so call before you go.</p>"
       : "<p>Not yet. No bakery is confirmed nut free on the list right now. I am still reaching out to more places.</p>"));
 
@@ -94,7 +94,7 @@ function qaItems() {
   out.push(qa("Which restaurants and bakeries in Fairfax can accommodate a nut allergy?",
     t2.length
       ? "<p>As of " + esc(latestPretty) + ", " + plural(t2.length, "place is", "places are") + " on the second tab. None of them is nut free.</p>\n        <ul>\n" +
-        t2.map(i => "          <li><strong>" + esc(whereLine(i)) + ":</strong> " + esc(R.KITCHEN[i.kitchen] ? R.KITCHEN[i.kitchen] + ". " : "") + esc(i.staffSaid[0]) + "</li>").join("\n") +
+        t2.map(i => "          <li><strong>" + esc(whereLine(i)) + ":</strong> " + esc(R.KITCHEN[i.kitchen] ? R.KITCHEN[i.kitchen] + ". " : "") + esc(R.summaryText(i)) + "</li>").join("\n") +
         "\n        </ul>\n        <p>Call before you go, tell them about your allergy, and ask about shared equipment and cross contact.</p>"
       : "<p>None yet. I am still reaching out to more places.</p>"));
 
@@ -132,7 +132,7 @@ function blockFaq() {
 function aiItem(i) {
   const chip = R.KITCHEN[i.kitchen] ? R.KITCHEN[i.kitchen] + ". " : "";
   return "          <li><strong>" + esc(i.name) + "</strong>, " + esc(i.type) + " in " + esc(i.area) + ". " + esc(chip) +
-    (R.levelOf(i) === "accommodates" ? "Not nut free. " : "") + esc(i.staffSaid[0]) + " Last confirmed " + esc(R.prettyDate(i.lastVerified)) + (R.methodText(i.method) ? ", " + R.methodText(i.method) : "") + ".</li>";
+    (R.levelOf(i) === "accommodates" ? "Not nut free. " : "") + esc(R.summaryText(i)) + " Last confirmed " + esc(R.prettyDate(i.lastVerified)) + (R.methodText(i.method) ? ", " + R.methodText(i.method) : "") + ".</li>";
 }
 
 function blockAiDate() {
@@ -147,7 +147,7 @@ function blockAiList() {
 // ---------- llms.txt ----------
 function llmsTxt() {
   const lines = [];
-  const item = i => "* " + i.name + ", " + i.type + " in " + i.area + ", VA. " + (R.KITCHEN[i.kitchen] ? R.KITCHEN[i.kitchen] + ". " : "") + i.staffSaid[0] + " Last confirmed " + R.prettyDate(i.lastVerified) + (R.methodText(i.method) ? ", " + R.methodText(i.method) : "") + ".";
+  const item = i => "* " + i.name + ", " + i.type + " in " + i.area + ", VA. " + (R.KITCHEN[i.kitchen] ? R.KITCHEN[i.kitchen] + ". " : "") + R.summaryText(i) + " Last confirmed " + R.prettyDate(i.lastVerified) + (R.methodText(i.method) ? ", " + R.methodText(i.method) : "") + ".";
   lines.push("# Nut Free Fairfax", "");
   lines.push("> Nut Free Fairfax is a free local list of restaurants and bakeries in Fairfax County, the City of Fairfax, and the City of Falls Church, Virginia, where staff confirmed they do not use or store peanuts or tree nuts. It is run by Jan, a local mom. Each listing shows what staff shared and the date it was last confirmed. It is not medical advice, an inspection, or a certification.", "");
   lines.push("## Important", "");

@@ -33,7 +33,8 @@ L.forEach(function (i) {
   ["notes","extra","important"].forEach(f => { if (i[f]) err(n, "field '" + f + "' is retired, use staffSaid or notCovered"); });
   if (!Array.isArray(i.staffSaid) || !i.staffSaid.length) { err(n, "staffSaid must be a list with at least one line"); return; }
   const acc = i.level === "accommodates";
-  i.staffSaid.concat(i.notCovered ? [i.notCovered] : []).forEach(function (t) {
+  if (i.websiteSays && !Array.isArray(i.websiteSays)) err(n, "websiteSays must be a list");
+  i.staffSaid.concat(i.notCovered ? [i.notCovered] : [], Array.isArray(i.websiteSays) ? i.websiteSays : []).forEach(function (t) {
     if (BAD.test(t)) err(n, "wording rule broken in: " + t);
     if (!/[.]$/.test(t)) err(n, "line should end with a period: " + t);
     if (/%|percent/i.test(t) && !(/estimate/i.test(t) && /contain no nuts/i.test(t))) err(n, "percentages must say 'estimate' and 'contain no nuts': " + t);
