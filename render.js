@@ -74,6 +74,12 @@
     return "This is what staff shared, not an inspection. " + (item.notCovered ? item.notCovered + " " : "") + contact;
   }
 
+  // One line for summary pages (FAQ, AI page, llms.txt): the first staff line, plus what the business's own website says, if anything.
+  function summaryText(item) {
+    var web = item.websiteSays && item.websiteSays.length ? " " + item.websiteSays.join(" ") : "";
+    return item.staffSaid[0] + web;
+  }
+
   function methodText(m) {
     return ({ phone: "by phone", email: "by email", message: "by message" })[m] || "";
   }
@@ -103,6 +109,7 @@
         (acc ? '<p class="warn-line">This is not a nut free kitchen. Call before you go and tell them about your allergy.</p>' : "") +
         '<p class="said-label">What the staff shared</p>' +
         saidList(item.staffSaid) +
+        (item.websiteSays && item.websiteSays.length ? '<p class="said-label">What their website says</p>' + saidList(item.websiteSays) : "") +
         '<p class="important"><strong>Important:</strong> ' + esc(importantText(item)) + "</p>" +
         '<p class="verified"><strong>Last confirmed:</strong> ' + esc(prettyDate(item.lastVerified)) +
           (methodLabel(item.method) ? '<span class="method">Confirmation method: ' + methodLabel(item.method) + "</span>" : "") + "</p>" +
@@ -124,7 +131,7 @@
   return {
     RECHECK_DAYS: RECHECK_DAYS, CONTACT_EMAIL: CONTACT_EMAIL, TAB_NOTES: TAB_NOTES, KITCHEN: KITCHEN,
     levelOf: levelOf, todayStr: todayStr, daysSince: daysSince, esc: esc, prettyDate: prettyDate,
-    card: card, importantText: importantText, methodText: methodText,
+    card: card, importantText: importantText, summaryText: summaryText, methodText: methodText,
     sorted: sorted, inLevel: inLevel, latestDate: latestDate
   };
 });

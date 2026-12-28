@@ -8,6 +8,8 @@
 // area: spell it the same way every time. Use "City of Fairfax" for places inside the city.
 // staffSaid: a list of short plain sentences, one per thing STAFF said. Lead with any nuts they use. Each line is shown as a bullet.
 // notCovered: optional. One short sentence on what was NOT asked or covered, such as "Other tree nuts were not discussed." The standard "Important" line is added by the site, do not write it here.
+// websiteSays: optional. Short plain sentences about what the business's OWN website says that adds to or differs from what staff said.
+//          Shown under its own label, "What their website says". It never replaces a confirmation. Name the page (menu, FAQ, allergy page).
 // method: how you confirmed it: "phone", "email" or "message". Shown after the date.
 window.LISTINGS = [
   {
@@ -106,24 +108,30 @@ window.LISTINGS = [
     ],
     notCovered: "Which tree nut flavors are offered was not discussed."
   },
-  {
-    name: "Ciao Osteria",
-    type: "restaurant",
-    level: "accommodates",
-    area: "Centreville",
-    cuisine: "Italian",
-    kitchen: "nuts",
-    address: "14115 St Germain Dr, Centreville, VA 20121",
-    phone: "703-543-8955",
-    website: "https://www.ciao-osteria.com",
-    lastVerified: "2026-12-01",
-    method: "phone",
-    staffSaid: [
-      "The restaurant uses pine nuts, and no peanuts or other tree nuts.",
-      "Pine nuts are kept in the building, away from the food.",
-      "Separate tools or surfaces are used for allergy orders when needed."
-    ]
-  },
+  // HIDDEN Dec 28 2026: Jan is calling Ciao Osteria first. Their online menu lists walnuts in three salads, but staff said pine nuts only.
+  // To show it again after the call, update the lines below and remove the // at the start of each line, then run node tools/build.js.
+  // {
+  //   name: "Ciao Osteria",
+  //   type: "restaurant",
+  //   level: "accommodates",
+  //   area: "Centreville",
+  //   cuisine: "Italian",
+  //   kitchen: "nuts",
+  //   address: "14115 St Germain Dr, Centreville, VA 20121",
+  //   phone: "703-543-8955",
+  //   website: "https://www.ciao-osteria.com",
+  //   lastVerified: "2026-12-01",
+  //   method: "phone",
+  //   staffSaid: [
+  //     "The restaurant uses pine nuts, and no peanuts or other tree nuts.",
+  //     "Pine nuts are kept in the building, away from the food.",
+  //     "Separate tools or surfaces are used for allergy orders when needed."
+  //   ],
+  //   websiteSays: [
+  //     "Their online menu lists walnuts in three salads: Insalata Osteria, A Kale Salad and Insalata Pazza.",
+  //     "The menu also lists pesto on the Calamari and the Gnocchi Tricolore, without saying what is in the pesto."
+  //   ]
+  // },
   {
     name: "Cafe Kindred",
     type: "restaurant",
@@ -159,7 +167,11 @@ window.LISTINGS = [
       "Nuts are used in a few salad bar items and in two desserts, the lava cake and the walnut cream.",
       "The kitchen is shared, and nut items are prepared separately.",
       "Salad bar items with allergens have cards listing them. Items with nuts cannot be made without nuts, so guests need to avoid those.",
-      "The chefs do not use the same tools for nut items, and the meats do not contain nuts."
+      "The chefs do not use the same tools for nut items."
+    ],
+    websiteSays: [
+      "Their allergy page lists nuts in the Charcuterie and Cheese Board, Pesto Orzo, Mortadella, Salmon when served with pesto, Brazilian Sundae, and Chocolate and Coconut Lava Cake.",
+      "The page says all dishes come from a shared kitchen and asks guests with severe allergies to tell a manager before ordering. It does not say which locations it covers."
     ]
   },
   {
@@ -307,28 +319,6 @@ window.LISTINGS = [
     ]
   },
   {
-    name: "True Food Kitchen (Reston)",
-    type: "restaurant",
-    level: "accommodates",
-    area: "Reston",
-    cuisine: "Healthy American",
-    kitchen: "nuts",
-    address: "11901 Democracy Dr, Reston, VA 20190",
-    phone: "571-926-8251",
-    website: "https://www.truefoodkitchen.com/reston",
-    lastVerified: "2026-12-10",
-    method: "email",
-    staffSaid: [
-      "Peanuts are not currently used or stored.",
-      "Tree nuts are used and stored: almonds and almond butter, pistachios and walnuts.",
-      "It is not a nut free kitchen.",
-      "For an allergy order, the server marks it on the ticket, and the cook notes it and uses separate tools and cutting boards.",
-      "The chef checks the dish, and a manager takes it to the table.",
-      "Some ingredients they bring in may be made in the same facility as peanuts or other nuts.",
-      "The company said these answers apply to all True Food Kitchen locations."
-    ]
-  },
-  {
     name: "Burtons Grill & Bar (Alexandria)",
     type: "restaurant",
     level: "accommodates",
@@ -386,6 +376,11 @@ window.LISTINGS = [
     staffSaid: [
       "No peanuts or tree nuts are used, and the kitchen is nut free except for coconut, which goes on one cookie as a shaved topping from its own container."
     ],
-    notCovered: "This location does not serve ice cream."
+    notCovered: "This location does not serve ice cream.",
+    websiteSays: [
+      "Their FAQ says some ingredients, such as Oreos, are made in facilities that handle allergens, so cross contact is possible.",
+      "Their FAQ says the oat milk gelato is made in a facility that also processes peanuts and tree nuts.",
+      "Their FAQ asks anyone who is allergen sensitive to avoid their cookies."
+    ]
   }
 ];
